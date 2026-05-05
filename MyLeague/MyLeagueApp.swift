@@ -9,9 +9,17 @@ import SwiftUI
 
 @main
 struct MyLeagueApp: App {
+    @StateObject private var versionManager = VersionManager()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            LoginView(viewModel: LoginViewViewModel(gameName:  AppGroupStorage.shared.gameName, tagLine:  AppGroupStorage.shared.tagLine))
+                .task {
+                    try? await versionManager.fetchVersionIfNeeded()
+                    
+                }
+               
+                .environmentObject(versionManager)
         }
     }
 }

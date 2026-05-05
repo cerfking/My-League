@@ -1,0 +1,46 @@
+"MatchHistory-String" = "战绩";
+"MostPlayed-String" = "常用英雄";
+"MatchDetails-String" = "战绩详情";
+"Team-String" = "我方";
+"Enemy-String" = "敌方";
+"Victory-String" = "胜利";
+"Defeat-String" = "失败";
+"GameStarted-String %@" = "本局开始于 %@";
+"MyTeam-String" = "我方";
+"Opponent-String" = "敌方";
+"Individual-String" = "个人";
+"Teammates-String" = "团队";
+"MinionsKilled-String%@" = "补兵  %@";
+"GoldEarned-String%@" = "经济  %@";
+"PhysicalDamage-String%@" = "物理伤害  %@";
+"MagicDamage-String%@" = "魔法伤害  %@";
+"TrueDamage-String%@" = "真实伤害  %@";
+"TotalDamage-String%@" = "总伤害  %@";
+//"Income-String", "Damage-String", "DamageTaken-String", "Heal-String"
+"Income-String" = "经济";
+"Damage-String" = "伤害";
+"DamageTaken-String" = "承伤";
+"Heal-String" = "治疗";
+
+"Attributes-String" = "属性";
+"Level-String%@" = "等级：%@";
+
+"AttackDamage-String" = "攻击力";
+"AttackSpeed-String" = "攻击速度";
+"AttackRange-String" = "攻击距离";
+"Speed-String" = "移动速度";
+"HP-String" = "生命值";
+"Magic-String" = "魔法值";
+"Armor-String" = "护甲值";
+"SpellBlock-String" = "魔抗值";
+"BackgroundStory-String" = "背景故事";
+"Cooldown-String%@" = "冷却时间: %@";
+"Cost-String%@" = "消耗: %@";
+"Range-String%@" = "范围: %@";
+
+
+"ChampionAchievement-String" = "英雄成就";
+"ChampionInfo-String" = "英雄信息";
+"CurrentLevel-String" = "当前等级";
+"AchievementPoints-String" = "英雄成就点数";
+"Skins-String" = "皮肤";

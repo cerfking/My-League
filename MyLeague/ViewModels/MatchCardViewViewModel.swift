@@ -9,38 +9,40 @@ import Foundation
 import Observation
 @Observable
 class MatchCardViewViewModel {
-   // private let puuid: String
-    private let matchId: String
-   
-    init(matchId: String) {
-       // self.puuid = puuid
-        self.matchId = matchId
-        
+    let puuid: String
+    let match: MatchDto
+    let participant: ParticipantDto
+    var champion: Champion?
+    var rune: Rune?
+    var summoner1: Summoner?
+    var summoner2: Summoner?
+    private let championModel: ChampionModel
+    private let summonerModel: SummonerModel
+    
+    init?(puuid: String, match: MatchDto, championModel: ChampionModel, summonerModel: SummonerModel) {
+        guard let participant = match.info.participants.first(where: { $0.puuid == puuid }) else {
+            return nil
+        }
+
+        self.puuid = puuid
+        self.match = match
+        self.participant = participant
+        self.championModel = championModel
+        self.summonerModel = summonerModel
     }
-    func getMatch() async throws -> MatchDto {
-        let endpoint = "https://americas.api.riotgames.com/lol/match/v5/matches/\(matchId)"
-        guard let url = URL(string: endpoint) else {
-            throw MLError.invalidURL
-        }
-        
-        var request = URLRequest(url: url)
-        request.addValue("RGAPI-fbeb2969-3a60-42a3-a0f1-d948b8be3efc", forHTTPHeaderField: "X-Riot-Token")
-        request.httpMethod = "GET"
-        
-        let (data, response) = try await URLSession.shared.data(for: request)
-        
-        guard let response = response as? HTTPURLResponse, response.statusCode == 200 else {
-            throw MLError.invalidURL
-        }
-        
-        do {
-            let decoder = JSONDecoder()
-            let match = try decoder.decode(MatchDto.self, from: data)
-            
-            return match
-        } catch {
-            
-            throw MLError.decodeError
+    func loadChampion() async {
+          champion = await championModel.getChampionFromId(
+              id: String(participant.championId)
+          )
+      }
+
+    func loadSummonerSpells() async {
+        let summoner1 = await summonerModel.getSummonerFromKey(key: String(participant.summoner1Id))
+        let summoner2 = await summonerModel.getSummonerFromKey(key: String(participant.summoner2Id))
+
+        await MainActor.run {
+            self.summoner1 = summoner1
+            self.summoner2 = summoner2
         }
     }
 }

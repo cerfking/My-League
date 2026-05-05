@@ -1,14 +1,33 @@
 {
+  "originHash" : "2f9e2f6389e70b0914102dd5cb809a2816ca9b58d17b541d7773ea554924d894",
   "pins" : [
     {
-      "identity" : "gltfkit2",
+      "identity" : "ddspiderchart",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/warrenm/GLTFKit2",
+      "location" : "https://github.com/dadalar/DDSpiderChart",
       "state" : {
-        "revision" : "49836a35e44a65bad39356fa49d7e383a692c210",
-        "version" : "0.5.8"
+        "revision" : "9bc65be4415068bff3c65622a9690902a866411a",
+        "version" : "0.6.0"
+      }
+    },
+    {
+      "identity" : "kingfisher",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/onevcat/Kingfisher.git",
+      "state" : {
+        "revision" : "5b92f029fab2cce44386d28588098b5be0824ef5",
+        "version" : "7.11.0"
+      }
+    },
+    {
+      "identity" : "slideovercard?tab=readme-ov-file",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/joogps/SlideOverCard?tab=readme-ov-file",
+      "state" : {
+        "revision" : "e38be074ab7a5b46d0a18f550bf94972a0f582c6",
+        "version" : "3.0.1"
       }
     }
   ],
-  "version" : 2
+  "version" : 3
 }

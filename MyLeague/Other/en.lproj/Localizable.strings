@@ -1,0 +1,45 @@
+"MatchHistory-String" = "Match History";
+"MostPlayed-String" = "Most Played";
+"MatchDetails-String" = "Match Details";
+"Team-String" = "Team";
+"Enemy-String" = "Enemy";
+"Victory-String" = "Victory";
+"Defeat-String" = "Defeat";
+"GameStarted-String %@" = "This game started at %@";
+"MyTeam-String" = "My Team";
+"Opponent-String" = "Opponent";
+"Individual-String" = "Individual";
+"Teammates-String" = "Team";
+"MinionsKilled-String%@" = "Minions Killed  %@";
+"GoldEarned-String%@" = "Gold Earned  %@";
+"PhysicalDamage-String%@" = "Physical Damage  %@";
+"MagicDamage-String%@" = "Magic Damage  %@";
+"TrueDamage-String%@" = "True Damage  %@";
+"TotalDamage-String%@" = "Total Damage  %@";
+"Income-String" = "Income";
+"Damage-String" = "Damage";
+"DamageTaken-String" = "Damage Taken";
+"Heal-String" = "Heal";
+
+"Attributes-String" = "Attributes";
+"Level-String%@" = "Level: %@";
+
+"AttackDamage-String" = "Attack Damage";
+"AttackSpeed-String" = "Attack Speed";
+"AttackRange-String" = "Attack Range";
+"Speed-String" = "Speed";
+"HP-String" = "HP";
+"Magic-String" = "Magic";
+"Armor-String" = "Armor";
+"SpellBlock-String" = "Spell Block";
+
+"BackgroundStory-String" = "Background Story";
+"Cooldown-String%@" = "Cooldown: %@";
+"Cost-String%@" = "Cost: %@";
+"Range-String%@" = "Range: %@";
+
+"ChampionAchievement-String" = "Achievement";
+"ChampionInfo-String" = "Info";
+"CurrentLevel-String" = "Level";
+"AchievementPoints-String" = "Points";
+"Skins-String" = "Skins";

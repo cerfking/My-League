@@ -1,16 +1,20 @@
 PODS:
+  - Alamofire (5.9.1)
   - MobileVLCKit (3.5.1)
 
 DEPENDENCIES:
+  - Alamofire
   - MobileVLCKit
 
 SPEC REPOS:
   trunk:
+    - Alamofire
     - MobileVLCKit
 
 SPEC CHECKSUMS:
+  Alamofire: f36a35757af4587d8e4f4bfa223ad10be2422b8c
   MobileVLCKit: 144d5f565512d1147d63b0fa1379231b3fd66535
 
-PODFILE CHECKSUM: bb62e856b7dbd2100b22607e2b27267da1225431
+PODFILE CHECKSUM: d8045286f0dc55fc956ffbc79a9dbd64a1261b7c
 
-COCOAPODS: 1.11.3
+COCOAPODS: 1.15.2

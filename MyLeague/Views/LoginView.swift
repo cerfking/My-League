@@ -1,0 +1,164 @@
+//
+//  ContentView.swift
+//  MyLeague
+//
+//  Created by Sebastian on 2024/1/5.
+//
+
+import SwiftUI
+import Observation
+
+struct LoginView: View {
+    enum Field {
+        case gamaName
+        case tagLine
+    }
+   
+    @State private var showMainView = false
+    @State var viewModel: LoginViewViewModel
+    @State private var mainViewAccount: AccountDto? // Declare mainViewPuuid here
+    @State private var showAlert = false
+    @State private var isLoading = false
+    @FocusState private var focusedField: Field?
+ //   @ObservedObject private var keyboard = KeyboardResponder()
+    init(showMainView: Bool = false, viewModel: LoginViewViewModel) {
+        self.showMainView = showMainView
+        self.viewModel = viewModel
+        
+    }
+   
+    var body: some View {
+        ZStack {
+            VStack(alignment: .center) {
+                HStack {
+                    Image("Summoner_Stats")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 70, height: 70)
+                      
+                    VStack(alignment: .leading) {
+                        Text("SUMMONER")
+                            .font(.title)
+                            .bold()
+                            .foregroundStyle(.red)
+                        Text("STATS")
+                            .font(.title)
+                            .bold()
+                            .foregroundStyle(.red)
+                    }
+                }
+                .padding(.vertical, 50)
+               
+                
+                
+                
+                TextField("Game Name", text: $viewModel.gameName)
+                    .focused($focusedField, equals: Field.gamaName)
+                    .submitLabel(.next)
+                    .autocorrectionDisabled()
+                    .padding()
+                    .background(Color(uiColor: .secondarySystemBackground))
+                  
+            
+                TextField("Tag Line", text: $viewModel.tagLine)
+                    .focused($focusedField, equals: Field.tagLine)
+                    .autocorrectionDisabled()
+                    .padding()
+                    .background(Color(uiColor: .secondarySystemBackground))
+                    
+                Spacer()
+                
+                Button {
+                    isLoading = true
+                    Task {
+                        do {
+                            try await viewModel.getAccount() { account in
+                                AppGroupStorage.shared.puuid = account.puuid
+                               
+                             
+                                mainViewAccount = account
+                                isLoading = false
+                                showMainView = true
+                                
+
+                            }
+                             
+                          } catch {
+                             showAlert = true
+                             
+                          }
+                    }
+                
+                   
+                } label: {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 30)
+                            .foregroundColor(Color(uiColor: .secondarySystemBackground))
+                       Image(systemName: "arrow.right")
+                            .resizable()
+                            .scaledToFit()
+                            .scaleEffect(0.3)
+                            .foregroundColor(Color(uiColor: .gray))
+                        
+                    }
+                }
+                .frame(width: 80, height: 80)
+                .padding(.bottom)
+               
+               
+            }
+            if isLoading  {
+                RoundedRectangle(cornerRadius: 10)
+                    .frame(width:120, height:120)
+                    .foregroundColor(Color(uiColor: .secondarySystemBackground).opacity(0.7))
+                ProgressView("Loading")
+               
+            }
+            
+        }
+        
+            
+            //.padding(.bottom, keyboard.currentHeight)
+           // .edgesIgnoringSafeArea(.bottom)
+           // .animation(.easeOut(duration: 0.16))
+            .onSubmit {
+                switch focusedField {
+                case .gamaName:
+                       focusedField = .tagLine
+                default:
+                    print("Creating account…")
+                }
+            }
+            .alert("Account not found", isPresented: $showAlert) {
+                       Button("OK", role: .cancel) { isLoading = false }
+            }
+            
+        
+            .padding()
+          
+
+            .fullScreenCover(isPresented: $showMainView, onDismiss: { mainViewAccount = nil}) {
+                if let account = mainViewAccount {
+                    MainView(isMainViewPresented: $showMainView, account: account)
+                      //  .environment(\.colorScheme, .dark)
+                      //  .accentColor(.white)
+                    
+//                    MatchHistoryView(viewModel: MatchHistoryViewViewModel(account: account), isMainViewPresented: $showMainView)
+//                        .environment(\.colorScheme, .dark)
+                        
+                }
+            }
+            .onAppear() {
+                focusedField = .gamaName
+            }
+    }
+    
+    
+      
+    
+}
+
+
+#Preview {
+    LoginView(viewModel: LoginViewViewModel(gameName: "", tagLine: ""))
+}

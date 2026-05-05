@@ -6,25 +6,22 @@
 //
 
 import SwiftUI
-
+import Kingfisher
 struct ItemView: View {
+    @EnvironmentObject var versionManager: VersionManager
     private let itemId: Int
     init(itemId: Int) {
         self.itemId = itemId
     }
     var body: some View {
-        AsyncImage(url: URL(string: "https://ddragon.leagueoflegends.com/cdn/14.2.1/img/item/\(itemId).png"),
-                   content: { image in
-            image
-                .resizable()
-                .scaledToFit()
-                .aspectRatio(contentMode: .fit)
-        }) {
-            EmptyView()
-        }
+        KFImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/item/\(itemId).png"))
+            .resizable()
+            .scaledToFit()
+            .aspectRatio(contentMode: .fit)
     }
 }
-
-#Preview {
-    ItemView(itemId: 1001)
-}
+//
+//#Preview {
+//    ItemView(itemId: 1001)
+//        .environmentObject(VersionManager())
+//}

@@ -25,31 +25,57 @@ struct Summoner: Codable {
     let summonerLevel: Int
 }
 class SummonerModel {
-    init() {
-        
+    private let versionManager: VersionManager
+    private let dataDragonService: DataDragonService
+
+    private var cachedSummonerData: SummonerData?
+    private var cachedVersion: String?
+    private var cachedLocale: String?
+    private var cachedSummonerByKey: [String: Summoner] = [:]
+
+    private var currentLocale: String {
+        let languageCode = Locale.current.language.languageCode?.identifier
+        return languageCode == "zh" ? "zh_CN" : "en_US"
     }
-    static let shared = SummonerModel()
-    func getSummonerFromKey(key: String) -> Summoner? {
-        if let fileURL = Bundle.main.url(forResource: "summoner", withExtension: "json") {
-            do {
-                // Read JSON data from the file
-                let jsonData = try Data(contentsOf: fileURL)
-                
-                // Decode JSON data
-                let summonerData = try JSONDecoder().decode(SummonerData.self, from: jsonData)
-                
-                // Find the champion with key 166
-                if let summoner = summonerData.data.values.first(where: { $0.key == key }) {
-                    return summoner
-                } else {
-                    print("summoner not found.")
-                }
-            } catch {
-                print("Error reading or decoding JSON: \(error)")
-            }
-        } else {
-            print("File not found.")
+
+    init(versionManager: VersionManager, dataDragonService: DataDragonService = .shared) {
+        self.versionManager = versionManager
+        self.dataDragonService = dataDragonService
+    }
+
+    private func loadIfNeeded() async throws {
+        let locale = currentLocale
+        let version = await MainActor.run {
+            versionManager.version
         }
+
+        if cachedSummonerData != nil,
+           cachedVersion == version,
+           cachedLocale == locale {
+            return
+        }
+
+        let summonerData = try await dataDragonService.getSummonerSpells(
+            version: version,
+            locale: locale
+        )
+
+        cachedSummonerData = summonerData
+        cachedVersion = version
+        cachedLocale = locale
+        cachedSummonerByKey = Dictionary(
+            uniqueKeysWithValues: summonerData.data.values.map { ($0.key, $0) }
+        )
+    }
+
+    func getSummonerFromKey(key: String) async -> Summoner? {
+        do {
+            try await loadIfNeeded()
+            return cachedSummonerByKey[key]
+        } catch {
+            print("Error loading summoner spells: \(error)")
+        }
+
         return nil
     }
 }

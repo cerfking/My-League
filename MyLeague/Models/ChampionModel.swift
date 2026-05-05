@@ -10,7 +10,7 @@ struct ChampionData: Codable {
     let data: [String: Champion]
 }
 
-struct Champion: Codable {
+struct Champion: Codable, Identifiable {
     let id: String
     let key: String
     let name: String
@@ -24,15 +24,16 @@ struct Champion: Codable {
     let tags: [String]
     let partype: String
     let info: ChampionInfo
-    //let stats: ChampionStats
+    let stats: ChampionStats
     let spells: [ChampionSpell]
     let passive: ChampionPassive
 }
-struct ChampionSkin: Codable {
+struct ChampionSkin: Codable, Identifiable {
     let id: String
     let num: Int
     let name: String
     let chromas: Bool
+    let parentSkin: Int?
 }
 struct ChampionInfo: Codable {
     let attack: Int
@@ -40,13 +41,14 @@ struct ChampionInfo: Codable {
     let magic:  Int
     let difficulty: Int
 }
-struct ChampionSpell: Codable {
+struct ChampionSpell: Codable, Identifiable {
     let id: String
     let name: String
     let description: String
     let cooldownBurn: String
     let costBurn: String
     let image: ChampionImage
+    let rangeBurn: String
 }
 struct ChampionPassive: Codable {
     let name: String
@@ -65,34 +67,78 @@ struct ChampionImage: Codable {
     let h: Int
 }
 
+struct ChampionStats: Codable {
+    let hp: Int
+    let hpperlevel: Int
+    let mp: Int
+    let mpperlevel: Double
+    let movespeed: Int
+    let armor: Double
+    let armorperlevel: Double
+    let spellblock: Double
+    let spellblockperlevel: Double
+    let attackrange: Int
+    let attackdamage: Int
+    let attackdamageperlevel:  Double
+    let attackspeedperlevel: Double
+    let attackspeed: Double
+    
+}
+
 class ChampionModel {
-    init() {
-        
+    
+    private let versionManager: VersionManager
+    private var championData: ChampionData?
+    private let dataDragonService: DataDragonService
+    
+    private var cachedVersion: String?
+    private var cachedLocale: String?
+
+
+    init(versionManager: VersionManager, dataDragonService: DataDragonService = .shared) {
+        self.versionManager = versionManager
+        self.dataDragonService = dataDragonService
     }
-    static let shared = ChampionModel()
-    func getChampionFromId(id: String) -> Champion? {
-        if let fileURL = Bundle.main.url(forResource: "championFull", withExtension: "json") {
-            do {
-                // Read JSON data from the file
-                let jsonData = try Data(contentsOf: fileURL)
-                
-                // Decode JSON data
-                let championData = try JSONDecoder().decode(ChampionData.self, from: jsonData)
-                
-                // Find the champion with key 166
-                if let champion = championData.data.values.first(where: { $0.key == id }) {
-             
-                    return champion
-                } else {
-                    print("Champion not found.")
-                }
-            } catch {
-                print("Error reading or decoding JSON: \(error)")
-            }
-        } else {
-            print("File not found.")
+
+  
+    private func loadIfNeeded() async throws {
+        
+        let languageCode = Locale.current.language.languageCode?.identifier
+        let locale = languageCode == "zh" ? "zh_CN" : "en_US"
+
+       
+        let version = await MainActor.run {
+            versionManager.version
         }
-        return nil
+        
+        if championData != nil,
+              cachedVersion == version,
+              cachedLocale == locale {
+               return
+           }
+
+        
+        championData = try await dataDragonService.getChampionFull(
+            version: version,
+            locale: locale
+        )
+        
+        cachedVersion = version
+        cachedLocale = locale
+         
+     }
+    func getChampionFromId(id: String) async -> Champion? {
+        
+        do {
+                   try await loadIfNeeded()
+
+                   return championData?.data.values.first {
+                       $0.key == id
+                   }
+               } catch {
+                   print("Error:", error)
+                   return nil
+               }
     }
    
 }

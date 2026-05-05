@@ -6,94 +6,232 @@
 //
 
 import SwiftUI
-
+import Kingfisher
+import DDSpiderChart
 struct MatchDetailsCellView: View {
-    private let participant: ParticipantDto
-    private var champion: Champion?
-    init(participant: ParticipantDto) {
-        self.participant = participant
-        self.champion = ChampionModel.shared.getChampionFromId(id: String(participant.championId))
+    @EnvironmentObject var versionManager: VersionManager
+    @State private var isExpanded: Bool = false
+    @State private var isPresented = false
+ //   private let participant: ParticipantDto
+ //   private var champion: Champion?
+    @State var viewModel: MatchDetailsCellViewViewModel
+    @State private var selectedChampionId: String?
+    @State private var selectedProfileAccount: AccountDto?
+    
+    private var chartAxes: [String] {
+         [
+             NSLocalizedString("Income-String", comment: ""),
+             NSLocalizedString("Damage-String", comment: ""),
+             NSLocalizedString("DamageTaken-String", comment: ""),
+             NSLocalizedString("Heal-String", comment: "")
+         ]
+     }
+
+
+    init(viewModel: MatchDetailsCellViewViewModel) {
+        self.viewModel = viewModel
     }
     var body: some View {
    
             
+        VStack {
             HStack {
 
-                if let champion = self.champion {
-                    ChampionSquareView(champion: champion)
-                        .frame(width: 60)
-                }
-                
-                VStack {
-                    HStack() {
-                        Text(participant.summonerName)
-                            .bold()
-                            .font(.callout)
-                        Spacer()
-                        Text("\(participant.kills)/\(participant.deaths)/\(participant.assists)")
-                            .bold()
-                            .font(.callout)
-                            .frame(width: 70)
-                        Text("\(participant.totalMinionsKilled)")
-                            .bold()
-                            .font(.callout)
-                            .frame(width: 30)
-                        Text("\(participant.goldEarned / 1000)K")
-                            .bold()
-                            .font(.callout)
-                            .frame(width: 30)
+                if let champion = viewModel.champion {
+                     //   ZStack {
+                            ZStack(alignment: .bottom) {
+                                
+                                Button {
+                                    selectedChampionId = champion.id
+                                } label: {
+                                    ChampionSquareView(champion: champion)
+                                        .frame(width: 55)
+                                }
+                                .buttonStyle(.plain)
+                                
+                                
+                               
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .frame(width:20, height:15)
+                                        .foregroundColor(Color(red: 36/255, green: 36/255, blue: 36/255))
+                                    Text("\(viewModel.participant.champLevel)")
+                                        .foregroundStyle(.white)
+                                        .bold()
+                                        .font(.footnote)
+                                        
+                                }
+                                .offset(y:8)
+                            }
+
                     }
                     
-                    HStack {
-                        if let summoner1 = SummonerModel.shared.getSummonerFromKey(key: String(participant.summoner1Id)), let summoner2 = SummonerModel.shared.getSummonerFromKey(key: String(participant.summoner2Id)) {
-                            AsyncImage(url: URL(string: "https://ddragon.leagueoflegends.com/cdn/14.2.1/img/spell/\(summoner1.id).png"), content: { image in
-                                    image
-                                        .resizable()
-                                        .scaledToFit()
-                                        .aspectRatio(contentMode: .fit)
-                                        .clipShape(.circle)
-                                        .frame(width: 25)
-                                })
-                                {
-                                    EmptyView()
-                                }
-                            AsyncImage(url: URL(string: "https://ddragon.leagueoflegends.com/cdn/14.2.1/img/spell/\(summoner2.id).png"), content: { image in
-                                    image
-                                        .resizable()
-                                        .scaledToFit()
-                                        .aspectRatio(contentMode: .fit)
-                                        .clipShape(.circle)
-                                        .frame(width: 25)
-                                })
-                                {
-                                    EmptyView()
-                                }
+                    VStack {
+                        HStack {
+                            
+                            Button {
+                                selectedProfileAccount = AccountDto(
+                                        puuid: viewModel.participant.puuid,
+                                        gameName: viewModel.participant.riotIdGameName ?? "",
+                                        tagLine: viewModel.participant.riotIdTagline ?? ""
+                                    )
+                            } label: {
+                                Text(viewModel.participant.riotIdGameName ?? "")
+                                    .bold()
+                                    .font(.footnote)
+                            }
+                            .buttonStyle(.plain)
+//                            Text(viewModel.participant.riotIdGameName ?? "")
+//                                .bold()
+//                                .font(.footnote)
+                            Spacer()
+                            Text("\(viewModel.participant.kills)/\(viewModel.participant.deaths)/\(viewModel.participant.assists)")
+                                .font(.footnote)
+                           
                         }
+                        .contentShape(Rectangle())
                         
-                        Spacer()
-                        ItemView(itemId: participant.item0)
-                            .frame(width: 25)
-                        ItemView(itemId: participant.item1)
-                            .frame(width: 25)
-                        ItemView(itemId: participant.item2)
-                            .frame(width: 25)
-                        ItemView(itemId: participant.item3)
-                            .frame(width: 25)
-                        ItemView(itemId: participant.item4)
-                            .frame(width: 25)
-                        ItemView(itemId: participant.item5)
-                            .frame(width: 25)
+                        HStack {
+                            if let summoner1 = viewModel.summoner1, let summoner2 = viewModel.summoner2 {
+                                AsyncImage(url: URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/spell/\(summoner1.id).png"), content: { image in
+                                        image
+                                            .resizable()
+                                            .scaledToFit()
+                                            .aspectRatio(contentMode: .fit)
+                                            .clipShape(.circle)
+                                            .frame(width: 20)
+                                    })
+                                    {
+                                        EmptyView()
+                                    }
+                                AsyncImage(url: URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/spell/\(summoner2.id).png"), content: { image in
+                                        image
+                                            .resizable()
+                                            .scaledToFit()
+                                            .aspectRatio(contentMode: .fit)
+                                            .clipShape(.circle)
+                                            .frame(width: 20)
+                                    })
+                                    {
+                                        EmptyView()
+                                    }
+                             //   if let rune = viewModel.rune {
+                                KFImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/img/\(viewModel.rune?.icon ?? "")"))
+                                        .resizable()
+                                        .scaledToFit()
+
+                                        .clipShape(.circle)
+                                        .frame(width: 25)
+                          //      }
+                                
+                                
+                            }
+                            
+                            Spacer()
+                           
+                            ForEach(Array(viewModel.itemIDs.enumerated()), id: \.offset) { index, itemId in
+                                ItemView(itemId: itemId)
+                                    .frame(width: 20)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                       
                     }
+                    .onTapGesture {
+                    self.isExpanded.toggle()
+                    }
+                    
+                    
                 }
                 
+           
+                if isExpanded {
+                    HStack {
+                        VStack(alignment: .leading) {
+                            HStack {
+                                Rectangle()
+                                      .aspectRatio(1.0, contentMode: .fit)
+                                      .foregroundColor(.cyan.opacity(0.55))
+                                      .frame(width: 10)
+                                Text("Individual-String")
+                                    .font(.footnote)
+                                    .padding(.trailing)
+                                Rectangle()
+                                      .aspectRatio(1.0, contentMode: .fit)
+                                      .foregroundColor(.orange.opacity(0.25))
+                                      .frame(width: 10)
+                                Text("Teammates-String")
+                                    .font(.footnote)
+                            }
+                            .padding(.top)
+                            DDSpiderChart(
+                                axes: chartAxes,
+                                values: [
+                                    DDSpiderChartEntries(values: [viewModel.getTeamIncomeRatio(), viewModel.getTeamDamageRatio(), viewModel.getTeamDamageTakenRatio(), viewModel.getTeamHealRatio()], color: Color.orange.opacity(0.25)),
+                                    DDSpiderChartEntries(values: [viewModel.getIndividualIncomeRatio(), viewModel.getIndividualDamageRatio(), viewModel.getIndividualDamageTakenRatio(), viewModel.getIndividualHealRatio()], color: Color.cyan.opacity(0.55)),
+                                ],
+                                circleCount: 10,
+                        
+                                fontTitle: .boldSystemFont(ofSize: 18),
+                                textColor: .secondary
+                                
+                            )
+                            .frame(width: 150, height: 150)
+                            .scaleEffect(0.5)
+                            .offset(x: -10)
+                            .padding()
+                        }
+                       
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("MinionsKilled-String\(String(viewModel.participant.totalMinionsKilled))")
+                                .font(.footnote)
+                            Text("GoldEarned-String\(String(viewModel.participant.goldEarned))")
+                                .font(.footnote)
+                            Text("PhysicalDamage-String\(String(viewModel.participant.physicalDamageDealtToChampions))")
+                                .font(.footnote)
+                            Text("MagicDamage-String\(String(viewModel.participant.magicDamageDealtToChampions))")
+                                .font(.footnote)
+                            Text("TrueDamage-String\(String(viewModel.participant.trueDamageDealtToChampions))")
+                                .font(.footnote)
+                            Text("TotalDamage-String\(String(viewModel.participant.totalDamageDealtToChampions))")
+                                .font(.footnote)
+                        }
+                    }
+                    .onTapGesture {
+                        
+                    self.isExpanded.toggle()
+                    }
+                   // .contentShape(Rectangle())
+                    
+                   
+                   
+                    
+                            
+                }
+             
             }
-        
-  
-       
-        
+        .navigationDestination(item: $selectedChampionId) { championId in
+            if let champion = viewModel.champion, champion.id == championId {
+                ChampionView(viewModel: ChampionViewViewModel(champion: champion))
+            }
+            
+            
+        }
+        .navigationDestination(item: $selectedProfileAccount) { account in
+            ProfileView(
+                    viewModel: ProfileViewViewModel(
+                        account: account,
+                        championModel: viewModel.championModel,
+                        summonerModel: viewModel.summonerModel,
+                        versionManager: versionManager
+                    )
+                )
+        }
+        .task {
+            await viewModel.loadChampion()
+            await viewModel.loadRune()
+            await viewModel.loadSummonerSpells()
+        }
+   
     }
-}
-
-#Preview {
-    MatchDetailsCellView(participant: ParticipantDto(assists: 33, baronKills: 0, bountyLevel: 1, champExperience: 22854, champLevel: 18, championId: 63, championName: "Brand", championTransform: 0, consumablesPurchased: 2, damageDealtToBuildings: 1519, damageDealtToObjectives: 1519, damageDealtToTurrets: 1519, damageSelfMitigated: 12894, deaths: 11, detectorWardsPlaced: 0, doubleKills: 3, dragonKills: 0, firstBloodAssist: false, firstBloodKill: false, firstTowerAssist: true, firstTowerKill: false, gameEndedInEarlySurrender: false, gameEndedInSurrender: false, goldEarned: 16111, goldSpent: 13500, individualPosition: "Invalid", inhibitorKills: 0, inhibitorTakedowns: 2, inhibitorsLost: 2, item0: 6653, item1: 3158, item2: 3116, item3: 3089, item4: 3165, item5: 4630, item6: 2052, itemsPurchased: 17, killingSprees: 3, kills: 18, lane: "MIDDLE", largestCriticalStrike: 0, largestKillingSpree: 6, largestMultiKill: 2, longestTimeSpentLiving: 204, magicDamageDealt: 77381, magicDamageDealtToChampions: 36866, magicDamageTaken: 26407, neutralMinionsKilled: 0, nexusKills: 0, nexusTakedowns: 0, nexusLost: 0, objectivesStolen: 0, objectivesStolenAssists: 0, participantId: 9, pentaKills: 0, perks: MyLeague.PerksDto(statPerks: MyLeague.PerkStatsDto(defense: 5001, flex: 5008, offense: 5008), styles: [MyLeague.PerkStyleDto(description: "primaryStyle", selections: [MyLeague.PerkStyleSelectionDto(perk: 8128, var1: 2290, var2: 41, var3: 0), MyLeague.PerkStyleSelectionDto(perk: 8126, var1: 2204, var2: 0, var3: 0), MyLeague.PerkStyleSelectionDto(perk: 8138, var1: 30, var2: 0, var3: 0), MyLeague.PerkStyleSelectionDto(perk: 8106, var1: 5, var2: 0, var3: 0)], style: 8100), MyLeague.PerkStyleDto(description: "subStyle", selections: [MyLeague.PerkStyleSelectionDto(perk: 8014, var1: 1723, var2: 0, var3: 0), MyLeague.PerkStyleSelectionDto(perk: 8009, var1: 5035, var2: 0, var3: 0)], style: 8000)]), physicalDamageDealt: 3835, physicalDamageDealtToChampions: 1472, physicalDamageTaken: 5857, profileIcon: 4780, puuid: "ufLHHGThkFK-xlzwVZpB_N-fvhX_Od03iR79BH-cYal6TqQozshOKXGJ2o15dcFTsfmSO_PD2MAHCg", quadraKills: 0, riotIdGameName: "RunningCoconut", riotIdTagline: "NA1", role: "SUPPORT", sightWardsBoughtInGame: 0, spell1Casts: 60, spell2Casts: 75, spell3Casts: 55, spell4Casts: 15, summoner1Casts: 6, summoner1Id: 4, summoner2Casts: 22, summoner2Id: 32, summonerId: "IL81waRvZLx1Ex7MuG5c7mJD492kWKn5nmsZk1rnltwHunep", summonerLevel: 132, summonerName: "RunningCoconut", teamEarlySurrendered: false, teamId: 200, teamPosition: "", timeCCingOthers: 58, timePlayed: 1310, totalDamageDealt: 87332, totalDamageDealtToChampions: 41275, totalDamageShieldedOnTeammates: 0, totalDamageTaken: 33037, totalHeal: 2629, totalHealsOnTeammates: 0, totalMinionsKilled: 39, totalTimeCCDealt: 418, totalTimeSpentDead: 310, totalUnitsHealed: 1, tripleKills: 0, trueDamageDealt: 6116, trueDamageDealtToChampions: 2936, trueDamageTaken: 772, turretKills: 1, turretTakedowns: 4, turretsLost: 2, unrealKills: 0, visionScore: 0, visionWardsBoughtInGame: 0, wardsKilled: 0, wardsPlaced: 0, win: true))
 }

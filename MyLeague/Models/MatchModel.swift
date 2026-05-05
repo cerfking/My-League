@@ -37,7 +37,7 @@ struct ParticipantDto: Codable {
     
     let assists: Int
     let baronKills: Int
-    let bountyLevel: Int
+    let bountyLevel: Int?
     let champExperience: Int
     let champLevel: Int
     let championId: Int
@@ -97,8 +97,8 @@ struct ParticipantDto: Codable {
     let profileIcon: Int
     let puuid: String
     let quadraKills: Int
-    let riotIdGameName: String
-    let riotIdTagline: String
+    let riotIdGameName: String?
+    let riotIdTagline: String?
     let role: String
     let sightWardsBoughtInGame: Int
     let spell1Casts: Int
@@ -194,3 +194,4 @@ struct ObjectiveDto: Codable {
     let first: Bool
     let kills: Int
 }
+
