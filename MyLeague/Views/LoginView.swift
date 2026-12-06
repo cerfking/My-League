@@ -14,7 +14,7 @@ struct LoginView: View {
         case tagLine
     }
    
-    @State private var showMainView = false
+    @State private var showMainView: Bool
     @State var viewModel: LoginViewViewModel
     @State private var mainViewAccount: AccountDto? // Declare mainViewPuuid here
     @State private var showAlert = false
@@ -22,9 +22,8 @@ struct LoginView: View {
     @FocusState private var focusedField: Field?
  //   @ObservedObject private var keyboard = KeyboardResponder()
     init(showMainView: Bool = false, viewModel: LoginViewViewModel) {
-        self.showMainView = showMainView
-        self.viewModel = viewModel
-        
+        self._showMainView = State(initialValue: showMainView)
+        self._viewModel = State(initialValue: viewModel)
     }
    
     var body: some View {

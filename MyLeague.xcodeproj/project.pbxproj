@@ -158,6 +158,8 @@
 		446531E42BFACB20000A9E09 /* SummonerData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummonerData.swift; sourceTree = "<group>"; };
 		446531E62BFACFD3000A9E09 /* MyLeague.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MyLeague.entitlements; sourceTree = "<group>"; };
 		446531E72BFAD0CB000A9E09 /* LeagueWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LeagueWidgetExtension.entitlements; sourceTree = "<group>"; };
+		4479615830C5478200CBF787 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
+		4479615930C5498100CBF787 /* Secrets.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.example.xcconfig; sourceTree = "<group>"; };
 		4481B1A62B63264D009C30E7 /* ChampionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChampionView.swift; sourceTree = "<group>"; };
 		4497CF4B2B6BA81D00CFCD55 /* Test.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Test.swift; sourceTree = "<group>"; };
 		4497CF502B6BA85000CFCD55 /* ViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -267,6 +269,8 @@
 		441548412B47F21000B021CF = {
 			isa = PBXGroup;
 			children = (
+				4479615830C5478200CBF787 /* Secrets.xcconfig */,
+				4479615930C5498100CBF787 /* Secrets.example.xcconfig */,
 				446531E72BFAD0CB000A9E09 /* LeagueWidgetExtension.entitlements */,
 				4415484C2B47F21000B021CF /* MyLeague */,
 				446531CC2BFA0099000A9E09 /* LeagueWidget */,
@@ -706,6 +710,7 @@
 /* Begin XCBuildConfiguration section */
 		441548562B47F21100B021CF /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4479615830C5478200CBF787 /* Secrets.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -770,6 +775,7 @@
 		};
 		441548572B47F21100B021CF /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4479615830C5478200CBF787 /* Secrets.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
