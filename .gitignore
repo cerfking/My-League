@@ -1,1 +1,5 @@
 Pods/
+.DS_Store
+xcuserdata/
+WATCH_APP_CHECKLIST.md
+Secrets.xcconfig

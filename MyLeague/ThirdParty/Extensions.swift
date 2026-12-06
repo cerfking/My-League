@@ -1,21 +1,27 @@
-//
-//  Extensions.swift
-//  MyLeague
-//
-//  Created by Sebastian on 2024/1/28.
-//
+import SwiftUI
+import UIKit
 
-import Foundation
-extension String {
-    var htmlToAttributedString: NSAttributedString? {
-        guard let data = data(using: .utf8) else { return nil }
+extension NSAttributedString {
+    convenience init?(htmlString: String) {
+        let modifiedHTMLString = htmlString.replacingOccurrences(of: "<br>", with: "<br/>")
+        guard let data = modifiedHTMLString.data(using: .utf8) else { return nil }
+        let options: [NSAttributedString.DocumentReadingOptionKey: Any] = [
+            .documentType: NSAttributedString.DocumentType.html,
+            .characterEncoding: String.Encoding.utf8.rawValue
+        ]
         do {
-            return try NSAttributedString(data: data, options: [.documentType: NSAttributedString.DocumentType.html, .characterEncoding:String.Encoding.utf8.rawValue], documentAttributes: nil)
+            try self.init(data: data, options: options, documentAttributes: nil)
         } catch {
             return nil
         }
     }
-    var htmlToString: String {
-        return htmlToAttributedString?.string ?? ""
+}
+
+extension String {
+    func toPlainText() -> String {
+        self.replacingOccurrences(of: #"<[^>]+>"#, with: "", options: .regularExpression)
     }
+    func replacingBrTags() -> String {
+            return self.replacingOccurrences(of: "<br>", with: "\n")
+        }
 }

@@ -6,24 +6,20 @@
 //
 
 import SwiftUI
-
+import Kingfisher
 struct ChampionSplashView: View {
     private var championId: String = ""
     init(championId: String) {
         self.championId = championId
     }
     var body: some View {
-        ZStack {
-            AsyncImage(url: URL(string: "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/\(championId)_0.jpg"), content: { image in
-                image.resizable()
-                     .scaledToFit()
-            },
-            placeholder: {
-                ProgressView()
-            })
+        
+        KFImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/\(championId)_0.jpg"))
+            .resizable()
+            .scaledToFit()
 
           
-        }
+        
     }
 }
 

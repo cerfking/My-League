@@ -2,114 +2,69 @@
 //  MainView.swift
 //  MyLeague
 //
-//  Created by Sebastian on 2024/1/5.
+//  Created by Sebastian on 5/23/24.
 //
 
 import SwiftUI
+
 struct MainView: View {
- 
-    var viewModel: MainViewViewModel
+    @EnvironmentObject var versionManager: VersionManager
     @Binding var isMainViewPresented: Bool
-    var puuid: String
-    init(puuid: String, isMainViewPresented: Binding<Bool>) {
-        self.viewModel = MainViewViewModel(puuid: puuid)
-        self.puuid = puuid
+    let account: AccountDto
+    @State private var championModel: ChampionModel?
+    @State private var summonerModel: SummonerModel?
+    @State private var matchHistoryViewModel: MatchHistoryViewViewModel?
+    @State private var topChampionsViewModel: TopChampionsViewViewModel?
+    init(isMainViewPresented: Binding<Bool>, account: AccountDto) {
         _isMainViewPresented = isMainViewPresented
-     }
+        self.account = account
+    }
     
     var body: some View {
-        NavigationStack {
-            VStack {
-                
-                if let summoner = viewModel.summoner {
-                    ZStack {
-                        Image("Mageseeker_CB")
-                            .resizable()
-                            .scaledToFit()
-                            .aspectRatio(contentMode: .fit)
-                       
-                        VStack {
-                            AsyncImage(url: URL(string: "https://ddragon.leagueoflegends.com/cdn/14.2.1/img/profileicon/\(summoner.profileIconId).png"), content: { image in
-                                image
-                                    .resizable()
-                                    .scaledToFit()
-                                    .aspectRatio(contentMode: .fit)
-                                    .clipShape(/*@START_MENU_TOKEN@*/Circle()/*@END_MENU_TOKEN@*/)
-                                    .frame(width: 100, height: 100)
-                            }) {
-                                ProgressView()
-                            }
-                            Text("\(summoner.summonerLevel)")
-                                .bold()
-                                .padding(.bottom)
-                            Text("\(summoner.name)")
-                                .bold()
-                                .font(.title2)
-                              
-                        }
-                    }
-                    
-                        
-                    
-                  
-                    Text("Most Played")
-                        .offset(x:-125)
         
-                    HStack {
-                        ForEach(viewModel.champions, id: \.id) { champion in
-                            VStack {
-                                ChampionSquareView(champion: champion)
-                                    .frame(width: 80, height: 80)
-                                    .padding(.leading)
-                                    .padding(.trailing)
-                            }
-                            
-                        }
-                            
-                    }
-                    ScrollView(.horizontal) {
-                        LazyHStack {
-                            ForEach(viewModel.matches, id: \.info.gameId) { match in
-                               // MatchCardView(puuid: puuid, match: match)
-                                NavigationLink(destination: MatchDetailsView(puuid: puuid, match: match)) {
-                                    MatchCardView(puuid: puuid, match: match)
-                                }
-                                .buttonStyle(PlainButtonStyle())
-                                
-                               // MatchCardView(puuid: puuid, match: match)
-                                    .scrollTransition { content, phase in
-                                        content
-                                            .opacity(phase.isIdentity ? 1.0 : 0.0)
-                                            .scaleEffect(x: phase.isIdentity ? 1.0 : 0.8, y: phase.isIdentity ? 1.0 : 0.8)
-                                      
-                                    }
-                                   
+        TabView {
+            if let matchHistoryViewModel {
+                            MatchHistoryView(
+                                viewModel: matchHistoryViewModel,
+                                isMainViewPresented: $isMainViewPresented
+                            )
+                            .tabItem {
+                                Label("Match", systemImage: "gamecontroller.fill")
                             }
                         }
-                        .scrollTargetLayout()
-                    }
-                    .scrollTargetBehavior(.viewAligned)
-                    .scrollIndicators(.hidden)
-                    
-
-                }
+            if let topChampionsViewModel {
+                          TopChampionsView(viewModel: topChampionsViewModel)
+                              .tabItem {
+                                  Label("Me", systemImage: "person.fill")
+                              }
+                      }
+            
                 
-                Button("Switch account") {
-                
-                    isMainViewPresented = false
-                }
-             
-
-            }
-            .navigationTitle("Match History")
-            .navigationBarTitleDisplayMode(.inline)
         }
-        
-       
+        .task {
+                   guard championModel == nil else { return }
+
+                   let championModel = ChampionModel(versionManager: versionManager)
+                   let summonerModel = SummonerModel(versionManager: versionManager)
+
+                   self.championModel = championModel
+                   self.summonerModel = summonerModel
+                   self.matchHistoryViewModel = MatchHistoryViewViewModel(
+                       account: account,
+                       championModel: championModel,
+                       summonerModel: summonerModel,
+                       versionManager: versionManager
+                   )
+                   self.topChampionsViewModel = TopChampionsViewViewModel(
+                       account: account,
+                       championModel: championModel
+                   )
+               }
+      
     }
 }
 
-
 #Preview {
-    MainView(puuid: "ufLHHGThkFK-xlzwVZpB_N-fvhX_Od03iR79BH-cYal6TqQozshOKXGJ2o15dcFTsfmSO_PD2MAHCg", isMainViewPresented: .constant(false))
+    MainView(isMainViewPresented: .constant(true), account: AccountDto(puuid: "ufLHHGThkFK-xlzwVZpB_N-fvhX_Od03iR79BH-cYal6TqQozshOKXGJ2o15dcFTsfmSO_PD2MAHCg", gameName: "RunningCoconut", tagLine: "NA1"))
+        .environmentObject(VersionManager())
 }

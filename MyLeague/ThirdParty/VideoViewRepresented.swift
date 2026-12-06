@@ -7,6 +7,7 @@
 
 import SwiftUI
 import MobileVLCKit
+import AVFoundation
 
 struct VideoViewRepresented: UIViewRepresentable {
         //public var url: String
@@ -16,15 +17,12 @@ struct VideoViewRepresented: UIViewRepresentable {
       
       func makeUIView(context: Context) -> UIView {
           let uiView = UIView()
-                mediaPlayer.drawable = uiView
-                return uiView
-//          let controller = UIView()
-//          mediaPlayer.drawable = controller
-//          let uri = URL(string: self.url)
-//          let media = VLCMedia(url: uri!)
-//          mediaPlayer.media = media
-//          mediaPlayer.play()
-          //return VideoView()
+        mediaPlayer.drawable = uiView
+          mediaPlayer.scaleFactor = 1.12
+         
+         // uiView.contentMode = .scaleAspectFill
+          return uiView
+
       }
 
     func updateUIView(_ uiView: UIView, context: Context) {
