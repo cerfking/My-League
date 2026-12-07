@@ -13,7 +13,8 @@ struct MyLeagueWatchApp: App {
     @State private var model = LeagueModel(
         repository: LeagueRepository(
             apiKey: AppConfiguration.riotAPIKey,
-            store: SnapshotStore(directory: .applicationSupportDirectory)
+            // In the App Group, so the complications can read it too.
+            store: WatchShared.snapshotStore
         )
     )
     private let phone = WatchSessionManager()

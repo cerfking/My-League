@@ -7,6 +7,7 @@
 
 import Foundation
 import LeagueCore
+import WidgetKit
 
 /// The app's one source of truth. Shows the saved snapshot right away,
 /// then swaps in a fresh one when a refresh succeeds.
@@ -63,6 +64,11 @@ final class LeagueModel {
             do {
                 let fresh = try await repository.refresh(for: player)
                 if player == self.player {
+                    // Redraw the complications only when there's something new
+                    // to show: every reload costs the watch energy.
+                    if fresh.newestMatchDiffers(from: snapshot) {
+                        WidgetCenter.shared.reloadTimelines(ofKind: WatchShared.complicationKind)
+                    }
                     snapshot = fresh
                     lastError = nil
                 }
