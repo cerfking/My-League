@@ -14,7 +14,8 @@ import Foundation
 
 extension LeagueSnapshot {
     /// 6 wins, 4 losses, currently on a 3-game win streak.
-    static let sample = LeagueSnapshot(
+    public static let sample = LeagueSnapshot(
+        puuid: "sample-puuid",
         gameName: "Summoner",
         tagLine: "NA1",
         summonerLevel: 412,
@@ -46,7 +47,8 @@ extension LeagueSnapshot {
     )
 
     /// Same player after a bad night: 2-game losing streak, red tint.
-    static let sampleLosing = LeagueSnapshot(
+    public static let sampleLosing = LeagueSnapshot(
+        puuid: "sample-puuid",
         gameName: "Summoner",
         tagLine: "NA1",
         summonerLevel: 412,
@@ -63,7 +65,7 @@ extension LeagueSnapshot {
 }
 
 extension MatchSummary {
-    static func sample(
+    fileprivate static func sample(
         _ championKey: String,
         name: String? = nil,
         _ kills: Int,

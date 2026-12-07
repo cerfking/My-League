@@ -5,6 +5,7 @@
 //  Created by Sebastian on 12/6/26.
 //
 
+import LeagueCore
 import SwiftUI
 
 /// One bar per game, oldest on the left and newest on the right,

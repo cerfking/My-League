@@ -5,6 +5,7 @@
 //  Created by Sebastian on 12/6/26.
 //
 
+import LeagueCore
 import SwiftUI
 
 /// Round profile icon. The caller sets the size.

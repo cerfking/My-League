@@ -5,18 +5,27 @@
 //  Created by Sebastian on 12/6/26.
 //
 
+import LeagueCore
 import SwiftUI
 
 /// Two vertical pages, scrolled with the Digital Crown, inside one
 /// navigation stack so any page can push a game's detail.
 struct RootView: View {
     let snapshot: LeagueSnapshot
+    // Defaults keep `RootView(snapshot: .sample)` working in previews.
+    var isRefreshing = false
+    var lastError: RiotError? = nil
+    var onRefresh: () -> Void = {}
 
     var body: some View {
         NavigationStack {
             TabView {
                 ProfilePage(snapshot: snapshot)
-                RecentGamesPage(matches: snapshot.recentMatches)
+                RecentGamesPage(
+                    matches: snapshot.recentMatches,
+                    fetchedAt: snapshot.fetchedAt,
+                    lastError: lastError
+                )
             }
             .tabViewStyle(.verticalPage)
             .navigationDestination(for: MatchSummary.self) { match in
@@ -24,8 +33,10 @@ struct RootView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Refresh", systemImage: "arrow.clockwise") {
-                        // Phase 2: ask the model to refresh.
+                    if isRefreshing {
+                        ProgressView()
+                    } else {
+                        Button("Refresh", systemImage: "arrow.clockwise", action: onRefresh)
                     }
                 }
             }
@@ -39,6 +50,10 @@ struct RootView: View {
     RootView(snapshot: .sample)
 }
 
-#Preview("Losing") {
-    RootView(snapshot: .sampleLosing)
+#Preview("Losing, offline") {
+    RootView(snapshot: .sampleLosing, lastError: .offline)
+}
+
+#Preview("Refreshing") {
+    RootView(snapshot: .sample, isRefreshing: true)
 }

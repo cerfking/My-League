@@ -52,6 +52,7 @@
 		446531D82BFA009A000A9E09 /* LeagueWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 446531C72BFA0099000A9E09 /* LeagueWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		446531E52BFACB20000A9E09 /* SummonerData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 446531E42BFACB20000A9E09 /* SummonerData.swift */; };
 		4479616830C576B500CBF787 /* MyLeague Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 4479615E30C576B400CBF787 /* MyLeague Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4479620830C62DB800CBF787 /* LeagueCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4479620730C62DB800CBF787 /* LeagueCore */; };
 		4481B1A72B63264D009C30E7 /* ChampionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4481B1A62B63264D009C30E7 /* ChampionView.swift */; };
 		4497CF4C2B6BA81D00CFCD55 /* Test.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4497CF4B2B6BA81D00CFCD55 /* Test.swift */; };
 		4497CF512B6BA85000CFCD55 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4497CF502B6BA85000CFCD55 /* ViewController.swift */; };
@@ -180,6 +181,8 @@
 		4479615830C5478200CBF787 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 		4479615930C5498100CBF787 /* Secrets.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.example.xcconfig; sourceTree = "<group>"; };
 		4479615E30C576B400CBF787 /* MyLeague Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MyLeague Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4479620630C62B4C00CBF787 /* LeagueCore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = LeagueCore; sourceTree = "<group>"; };
+		4479622A30C63C4500CBF787 /* MyLeague-Watch-App-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "MyLeague-Watch-App-Info.plist"; sourceTree = "<group>"; };
 		4481B1A62B63264D009C30E7 /* ChampionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChampionView.swift; sourceTree = "<group>"; };
 		4497CF4B2B6BA81D00CFCD55 /* Test.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Test.swift; sourceTree = "<group>"; };
 		4497CF502B6BA85000CFCD55 /* ViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -256,6 +259,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4479620830C62DB800CBF787 /* LeagueCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -297,6 +301,8 @@
 		441548412B47F21000B021CF = {
 			isa = PBXGroup;
 			children = (
+				4479622A30C63C4500CBF787 /* MyLeague-Watch-App-Info.plist */,
+				4479620630C62B4C00CBF787 /* LeagueCore */,
 				4479615830C5478200CBF787 /* Secrets.xcconfig */,
 				4479615930C5498100CBF787 /* Secrets.example.xcconfig */,
 				446531E72BFAD0CB000A9E09 /* LeagueWidgetExtension.entitlements */,
@@ -543,6 +549,7 @@
 			);
 			name = "MyLeague Watch App";
 			packageProductDependencies = (
+				4479620730C62DB800CBF787 /* LeagueCore */,
 			);
 			productName = "MyLeague Watch App Watch App";
 			productReference = 4479615E30C576B400CBF787 /* MyLeague Watch App.app */;
@@ -582,7 +589,6 @@
 			packageReferences = (
 				44B641BA2BED96150051C2F5 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				44F34C472BF0B6C800C25C7D /* XCRemoteSwiftPackageReference "DDSpiderChart" */,
-				44CD56332BF1F84A00DBE3A4 /* XCRemoteSwiftPackageReference "SlideOverCard" */,
 			);
 			productRefGroup = 4415484B2B47F21000B021CF /* Products */;
 			projectDirPath = "";
@@ -1063,6 +1069,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "MyLeague-Watch-App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = MyLeague;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = cerf.MyLeague;
@@ -1098,6 +1105,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "MyLeague-Watch-App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = MyLeague;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = cerf.MyLeague;
@@ -1172,14 +1180,6 @@
 				minimumVersion = 7.11.0;
 			};
 		};
-		44CD56332BF1F84A00DBE3A4 /* XCRemoteSwiftPackageReference "SlideOverCard" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/joogps/SlideOverCard?tab=readme-ov-file";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 3.0.1;
-			};
-		};
 		44F34C472BF0B6C800C25C7D /* XCRemoteSwiftPackageReference "DDSpiderChart" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/dadalar/DDSpiderChart";
@@ -1191,6 +1191,10 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		4479620730C62DB800CBF787 /* LeagueCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LeagueCore;
+		};
 		44B641BB2BED96150051C2F5 /* Kingfisher */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 44B641BA2BED96150051C2F5 /* XCRemoteSwiftPackageReference "Kingfisher" */;
