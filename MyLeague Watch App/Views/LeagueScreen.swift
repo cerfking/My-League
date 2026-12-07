@@ -15,7 +15,9 @@ struct LeagueScreen: View {
     let model: LeagueModel
 
     var body: some View {
-        if let snapshot = model.snapshot {
+        if model.player == nil {
+            SignInOnPhoneView()
+        } else if let snapshot = model.snapshot {
             RootView(
                 snapshot: snapshot,
                 isRefreshing: model.isRefreshing,
@@ -59,6 +61,17 @@ struct FirstLoadFailedView: View {
     }
 }
 
+/// Shown until the iPhone has sent a Riot ID.
+struct SignInOnPhoneView: View {
+    var body: some View {
+        ContentUnavailableView {
+            Label("Sign In on iPhone", systemImage: "iphone")
+        } description: {
+            Text("Open MyLeague on your iPhone and sign in. Your games will appear here.")
+        }
+    }
+}
+
 #Preview("Loaded") {
     RootView(snapshot: .sample)
 }
@@ -70,3 +83,8 @@ struct FirstLoadFailedView: View {
 #Preview("Loading") {
     ProgressView("Loading games…")
 }
+
+#Preview("Not signed in") {
+    SignInOnPhoneView()
+}
+
