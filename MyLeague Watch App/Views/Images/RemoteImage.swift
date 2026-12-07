@@ -5,6 +5,7 @@
 //  Created by Sebastian on 12/6/26.
 //
 
+import LeagueCore
 import SwiftUI
 
 /// The URLSession every Data Dragon image loads through.

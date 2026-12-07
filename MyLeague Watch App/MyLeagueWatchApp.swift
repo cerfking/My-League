@@ -5,15 +5,26 @@
 //  Created by Sebastian on 12/6/26.
 //
 
+import LeagueCore
 import SwiftUI
 
 @main
 struct MyLeagueWatchApp: App {
+    @State private var model = LeagueModel(
+        repository: LeagueRepository(
+            apiKey: AppConfiguration.riotAPIKey,
+            store: SnapshotStore(directory: .applicationSupportDirectory)
+        ),
+        player: AppConfiguration.player
+    )
+
     var body: some Scene {
         WindowGroup {
-            // Phase 1 runs on sample data. Phase 2 swaps in a model
-            // that loads the cached snapshot and refreshes from Riot.
-            RootView(snapshot: .sample)
+            LeagueScreen(model: model)
+                // All AsyncImages in the app load through one small cache.
+                .asyncImageURLSession(ImageLoading.session)
+                // Runs once when the window appears: cached data, then refresh.
+                .task { await model.start() }
         }
     }
 }

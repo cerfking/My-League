@@ -1,5 +1,5 @@
 {
-  "originHash" : "2f9e2f6389e70b0914102dd5cb809a2816ca9b58d17b541d7773ea554924d894",
+  "originHash" : "6476c5c3edcdc15da90bf8f4370928d5248f581c51bdad8f16f9cdb8c6cf123a",
   "pins" : [
     {
       "identity" : "ddspiderchart",
@@ -17,15 +17,6 @@
       "state" : {
         "revision" : "5b92f029fab2cce44386d28588098b5be0824ef5",
         "version" : "7.11.0"
-      }
-    },
-    {
-      "identity" : "slideovercard?tab=readme-ov-file",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/joogps/SlideOverCard?tab=readme-ov-file",
-      "state" : {
-        "revision" : "e38be074ab7a5b46d0a18f550bf94972a0f582c6",
-        "version" : "3.0.1"
       }
     }
   ],

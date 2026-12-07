@@ -5,6 +5,7 @@
 //  Created by Sebastian on 12/6/26.
 //
 
+import LeagueCore
 import SwiftUI
 
 /// Page 1: the art of the champion you played most recently, with who you
