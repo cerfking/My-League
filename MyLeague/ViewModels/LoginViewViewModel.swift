@@ -29,11 +29,6 @@ class LoginViewViewModel {
         return try await apiClient.getAccount(gameName: gameName, tagLine: tagLine)
     }
     
-    func getAccount(completion:@escaping (AccountDto) -> Void) async throws {
-        let account = try await getAccount()
-        completion(account)
-    }
-    
 }
 
 struct AccountDto: Codable, Hashable {

@@ -53,6 +53,8 @@
 		446531E52BFACB20000A9E09 /* SummonerData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 446531E42BFACB20000A9E09 /* SummonerData.swift */; };
 		4479616830C576B500CBF787 /* MyLeague Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 4479615E30C576B400CBF787 /* MyLeague Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4479620830C62DB800CBF787 /* LeagueCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4479620730C62DB800CBF787 /* LeagueCore */; };
+		447962B730C6532900CBF787 /* LeagueCore in Frameworks */ = {isa = PBXBuildFile; productRef = 447962B630C6532900CBF787 /* LeagueCore */; };
+		447962C030C665B400CBF787 /* championFull-zh_CN.json in Resources */ = {isa = PBXBuildFile; fileRef = 447962BF30C665B400CBF787 /* championFull-zh_CN.json */; };
 		4481B1A72B63264D009C30E7 /* ChampionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4481B1A62B63264D009C30E7 /* ChampionView.swift */; };
 		4497CF4C2B6BA81D00CFCD55 /* Test.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4497CF4B2B6BA81D00CFCD55 /* Test.swift */; };
 		4497CF512B6BA85000CFCD55 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4497CF502B6BA85000CFCD55 /* ViewController.swift */; };
@@ -60,7 +62,6 @@
 		449F810B2C863F6400047C21 /* champion.json in Resources */ = {isa = PBXBuildFile; fileRef = 449F810A2C863F6400047C21 /* champion.json */; };
 		449F810D2C86403F00047C21 /* championFull.json in Resources */ = {isa = PBXBuildFile; fileRef = 449F810C2C86403F00047C21 /* championFull.json */; };
 		449F810F2C86405100047C21 /* summoner.json in Resources */ = {isa = PBXBuildFile; fileRef = 449F810E2C86405100047C21 /* summoner.json */; };
-		449F81112C86406300047C21 /* championFull-zh_CN.json in Resources */ = {isa = PBXBuildFile; fileRef = 449F81102C86406300047C21 /* championFull-zh_CN.json */; };
 		44B5FEF32B62255100793BF5 /* MatchDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44B5FEF22B62255100793BF5 /* MatchDetailsView.swift */; };
 		44B5FEF52B62395B00793BF5 /* MatchDetailsCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44B5FEF42B62395B00793BF5 /* MatchDetailsCellView.swift */; };
 		44B641B32BED8E0F0051C2F5 /* MatchDetailsViewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44B641B22BED8E0F0051C2F5 /* MatchDetailsViewViewModel.swift */; };
@@ -183,6 +184,7 @@
 		4479615E30C576B400CBF787 /* MyLeague Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MyLeague Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		4479620630C62B4C00CBF787 /* LeagueCore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = LeagueCore; sourceTree = "<group>"; };
 		4479622A30C63C4500CBF787 /* MyLeague-Watch-App-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "MyLeague-Watch-App-Info.plist"; sourceTree = "<group>"; };
+		447962BF30C665B400CBF787 /* championFull-zh_CN.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "championFull-zh_CN.json"; sourceTree = "<group>"; };
 		4481B1A62B63264D009C30E7 /* ChampionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChampionView.swift; sourceTree = "<group>"; };
 		4497CF4B2B6BA81D00CFCD55 /* Test.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Test.swift; sourceTree = "<group>"; };
 		4497CF502B6BA85000CFCD55 /* ViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -190,7 +192,6 @@
 		449F810A2C863F6400047C21 /* champion.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = champion.json; sourceTree = "<group>"; };
 		449F810C2C86403F00047C21 /* championFull.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = championFull.json; sourceTree = "<group>"; };
 		449F810E2C86405100047C21 /* summoner.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = summoner.json; sourceTree = "<group>"; };
-		449F81102C86406300047C21 /* championFull-zh_CN.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; name = "championFull-zh_CN.json"; path = "../../../../../Downloads/dragontail-14.17.1/14.17.1/data/zh_CN/championFull-zh_CN.json"; sourceTree = "<group>"; };
 		44B5FEF22B62255100793BF5 /* MatchDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchDetailsView.swift; sourceTree = "<group>"; };
 		44B5FEF42B62395B00793BF5 /* MatchDetailsCellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchDetailsCellView.swift; sourceTree = "<group>"; };
 		44B641B22BED8E0F0051C2F5 /* MatchDetailsViewViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchDetailsViewViewModel.swift; sourceTree = "<group>"; };
@@ -242,6 +243,7 @@
 			files = (
 				44B641BC2BED96150051C2F5 /* Kingfisher in Frameworks */,
 				54416D3442E002306316F9F1 /* Pods_MyLeague.framework in Frameworks */,
+				447962B730C6532900CBF787 /* LeagueCore in Frameworks */,
 				44F34C492BF0B6C800C25C7D /* DDSpiderChart in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -416,7 +418,7 @@
 		4481B1A82B632B99009C30E7 /* JsonFiles */ = {
 			isa = PBXGroup;
 			children = (
-				449F81102C86406300047C21 /* championFull-zh_CN.json */,
+				447962BF30C665B400CBF787 /* championFull-zh_CN.json */,
 				449F810E2C86405100047C21 /* summoner.json */,
 				449F810C2C86403F00047C21 /* championFull.json */,
 				449F810A2C863F6400047C21 /* champion.json */,
@@ -510,6 +512,7 @@
 			packageProductDependencies = (
 				44B641BB2BED96150051C2F5 /* Kingfisher */,
 				44F34C482BF0B6C800C25C7D /* DDSpiderChart */,
+				447962B630C6532900CBF787 /* LeagueCore */,
 			);
 			productName = MyLeague;
 			productReference = 4415484A2B47F21000B021CF /* MyLeague.app */;
@@ -607,10 +610,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				441548552B47F21100B021CF /* Preview Assets.xcassets in Resources */,
-				449F81112C86406300047C21 /* championFull-zh_CN.json in Resources */,
 				441548522B47F21100B021CF /* Assets.xcassets in Resources */,
 				449F810B2C863F6400047C21 /* champion.json in Resources */,
 				449F810F2C86405100047C21 /* summoner.json in Resources */,
+				447962C030C665B400CBF787 /* championFull-zh_CN.json in Resources */,
 				44DF79652BF7333800B308F0 /* Localizable.strings in Resources */,
 				449F810D2C86403F00047C21 /* championFull.json in Resources */,
 			);
@@ -1192,6 +1195,10 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		4479620730C62DB800CBF787 /* LeagueCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LeagueCore;
+		};
+		447962B630C6532900CBF787 /* LeagueCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = LeagueCore;
 		};

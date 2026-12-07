@@ -14,9 +14,15 @@ struct MyLeagueWatchApp: App {
         repository: LeagueRepository(
             apiKey: AppConfiguration.riotAPIKey,
             store: SnapshotStore(directory: .applicationSupportDirectory)
-        ),
-        player: AppConfiguration.player
+        )
     )
+    private let phone = WatchSessionManager()
+
+    init() {
+        // As early as possible, so a Riot ID sent while the app was closed
+        // arrives quickly. `init` runs once per launch.
+        phone.activate()
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -25,6 +31,13 @@ struct MyLeagueWatchApp: App {
                 .asyncImageURLSession(ImageLoading.session)
                 // Runs once when the window appears: cached data, then refresh.
                 .task { await model.start() }
+                // Runs for as long as the app does, handling each Riot ID
+                // the iPhone sends, on the main actor.
+                .task {
+                    for await player in phone.players {
+                        await model.signIn(as: player)
+                    }
+                }
         }
     }
 }

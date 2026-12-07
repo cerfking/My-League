@@ -71,21 +71,18 @@ struct LoginView: View {
                     isLoading = true
                     Task {
                         do {
-                            try await viewModel.getAccount() { account in
-                                AppGroupStorage.shared.puuid = account.puuid
-                               
-                             
-                                mainViewAccount = account
-                                isLoading = false
-                                showMainView = true
-                                
+                            // A Task started from a button runs on the main
+                            // actor, and so does everything after this await.
+                            let account = try await viewModel.getAccount()
+                            AppGroupStorage.shared.puuid = account.puuid
+                            PhoneSessionManager.shared.send(account)
 
-                            }
-                             
-                          } catch {
-                             showAlert = true
-                             
-                          }
+                            mainViewAccount = account
+                            isLoading = false
+                            showMainView = true
+                        } catch {
+                            showAlert = true
+                        }
                     }
                 
                    

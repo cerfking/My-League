@@ -11,6 +11,11 @@ import SwiftUI
 struct MyLeagueApp: App {
     @StateObject private var versionManager = VersionManager()
     
+    init() {
+        // Early, so the session is ready by the time you tap sign in.
+        PhoneSessionManager.shared.activate()
+    }
+    
     var body: some Scene {
         WindowGroup {
             LoginView(viewModel: LoginViewViewModel(gameName:  AppGroupStorage.shared.gameName, tagLine:  AppGroupStorage.shared.tagLine))
