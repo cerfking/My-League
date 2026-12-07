@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 
 /// Turns Riot's API into a `LeagueSnapshot` with as few requests as
 /// possible, and keeps the last one on disk.
@@ -18,6 +19,9 @@ public actor LeagueRepository {
 
     private let service: any RiotService
     private let store: SnapshotStore
+
+    /// In Console.app, filter on subsystem `cerf.MyLeague`.
+    private static let log = Logger(subsystem: "cerf.MyLeague", category: "Refresh")
 
     /// What the app uses.
     public init(apiKey: String, store: SnapshotStore) {
@@ -39,8 +43,53 @@ public actor LeagueRepository {
 
     /// Asks Riot what's new and returns an updated snapshot. If anything
     /// throws, the saved snapshot is left as it was.
+    ///
+    /// Logs one line per refresh with the number of requests it made, so
+    /// Console.app shows a refresh with no new game costs exactly one.
     public func refresh(for player: PlayerIdentity) async throws -> LeagueSnapshot {
         let cached = cachedSnapshot(for: player)
+        let counter = RequestCounter()
+        do {
+            let snapshot = try await RequestCounter.$current.withValue(counter) {
+                try await fetchSnapshot(for: player, cached: cached)
+            }
+            if let cached {
+                let newGames = snapshot.matchesNewer(than: cached).count
+                Self.log.notice("Refresh: \(newGames) new, requests: \(counter.value)")
+            } else {
+                Self.log.notice("First load: \(snapshot.recentMatches.count) games, requests: \(counter.value)")
+            }
+            return snapshot
+        } catch {
+            Self.log.error("Refresh failed, requests: \(counter.value), error: \(String(describing: error), privacy: .public)")
+            throw error
+        }
+    }
+
+    /// Drops the newest game from the saved snapshot, so the next refresh
+    /// finds it again as a new game. For the app's debug button: it shows a
+    /// notification and a complication update without playing a match.
+    /// Returns the shortened snapshot, or nil if there's nothing to drop.
+    public func forgetNewestMatch(for player: PlayerIdentity) -> LeagueSnapshot? {
+        guard let saved = cachedSnapshot(for: player), saved.recentMatches.count > 1 else { return nil }
+        let older = LeagueSnapshot(
+            puuid: saved.puuid,
+            gameName: saved.gameName,
+            tagLine: saved.tagLine,
+            summonerLevel: saved.summonerLevel,
+            profileIconID: saved.profileIconID,
+            dataDragonVersion: saved.dataDragonVersion,
+            recentMatches: Array(saved.recentMatches.dropFirst()),
+            fetchedAt: saved.fetchedAt
+        )
+        try? store.save(older)
+        return older
+    }
+
+    private func fetchSnapshot(
+        for player: PlayerIdentity,
+        cached: LeagueSnapshot?
+    ) async throws -> LeagueSnapshot {
         let ids = try await service.matchIDs(puuid: player.puuid, count: Self.matchCount)
 
         // No new game since last time: one request and done. This is the

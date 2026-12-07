@@ -77,4 +77,16 @@ extension LeagueSnapshot {
     public func newestMatchDiffers(from previous: LeagueSnapshot?) -> Bool {
         recentMatches.first?.id != previous?.recentMatches.first?.id
     }
+
+    /// Games played since `previous` was saved, newest first: the ones
+    /// worth a notification. Empty when there's nothing to compare with
+    /// (first install, or another player's snapshot), so a first load never
+    /// announces games you played weeks ago.
+    public func matchesNewer(than previous: LeagueSnapshot?) -> [MatchSummary] {
+        guard let previous, previous.puuid == puuid else { return [] }
+        guard let lastSeen = previous.recentMatches.first else { return recentMatches }
+        // Riot lists newest first, so everything above the last game we'd
+        // seen is new. If it fell off the list, all of them are.
+        return Array(recentMatches.prefix { $0.id != lastSeen.id })
+    }
 }

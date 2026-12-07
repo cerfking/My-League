@@ -22,7 +22,8 @@ struct LeagueScreen: View {
                 snapshot: snapshot,
                 isRefreshing: model.isRefreshing,
                 lastError: model.lastError,
-                onRefresh: refresh
+                onRefresh: refresh,
+                onSimulateNewGame: simulateNewGame
             )
         } else if let error = model.lastError {
             FirstLoadFailedView(error: error, isRetrying: model.isRefreshing, onRetry: refresh)
@@ -33,6 +34,15 @@ struct LeagueScreen: View {
 
     private func refresh() {
         Task { await model.refresh() }
+    }
+
+    /// The debug button exists in debug builds only.
+    private var simulateNewGame: (() -> Void)? {
+        #if DEBUG
+        return { Task { await model.simulateNewGame() } }
+        #else
+        return nil
+        #endif
     }
 }
 

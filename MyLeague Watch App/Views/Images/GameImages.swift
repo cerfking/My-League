@@ -59,6 +59,8 @@ struct ChampionArtBackground: View {
     let tint: Color
     var style: Style = .behindText
 
+    @Environment(\.isLuminanceReduced) private var isLuminanceReduced
+
     var body: some View {
         Color.clear
             .overlay(alignment: .top) {
@@ -70,7 +72,9 @@ struct ChampionArtBackground: View {
             }
             .clipped()
             .overlay { scrim }
-            .background(tint.gradient)
+            // In Always-On the art is gone (see RemoteImage) and the tint is
+            // a faint wash, so the screen stays mostly black.
+            .background(tint.gradient.opacity(isLuminanceReduced ? 0.3 : 1))
             .accessibilityHidden(true)
     }
 
