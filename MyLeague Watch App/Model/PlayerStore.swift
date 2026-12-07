@@ -14,7 +14,7 @@ import LeagueCore
 /// after activation finishes. Saving it here means launch can show your
 /// saved games straight away, and Phase 5's background refresh knows who
 /// to load without waiting for the iPhone.
-struct PlayerStore {
+nonisolated struct PlayerStore {
     private let defaults: UserDefaults
     private let key = "signedInPlayer"
 

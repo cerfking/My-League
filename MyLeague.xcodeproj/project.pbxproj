@@ -78,6 +78,10 @@
 		44DF79652BF7333800B308F0 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 44DF79642BF7333800B308F0 /* Localizable.strings */; };
 		44F34C462BEF30B600C25C7D /* DateConvertor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44F34C452BEF30B600C25C7D /* DateConvertor.swift */; };
 		44F34C492BF0B6C800C25C7D /* DDSpiderChart in Frameworks */ = {isa = PBXBuildFile; productRef = 44F34C482BF0B6C800C25C7D /* DDSpiderChart */; };
+		44F3BB3930C674B100663FA5 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 446531C82BFA0099000A9E09 /* WidgetKit.framework */; };
+		44F3BB3A30C674B100663FA5 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 446531CA2BFA0099000A9E09 /* SwiftUI.framework */; };
+		44F3BB4530C674B200663FA5 /* LeagueComplicationsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 44F3BB3830C674B100663FA5 /* LeagueComplicationsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		44F3BB4D30C6756200663FA5 /* LeagueCore in Frameworks */ = {isa = PBXBuildFile; productRef = 44F3BB4C30C6756200663FA5 /* LeagueCore */; };
 		44FC87602BFD5BE50034E95E /* AttributedTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FC875F2BFD5BE50034E95E /* AttributedTextView.swift */; };
 		44FC87872BFDF3CB0034E95E /* ChampionSkinsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FC87862BFDF3CB0034E95E /* ChampionSkinsView.swift */; };
 		44FC87892BFDF57C0034E95E /* ChampionSkinsViewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FC87882BFDF57C0034E95E /* ChampionSkinsViewViewModel.swift */; };
@@ -103,6 +107,13 @@
 			remoteGlobalIDString = 4479615D30C576B400CBF787;
 			remoteInfo = "MyLeague Watch App Watch App";
 		};
+		44F3BB4330C674B200663FA5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 441548422B47F21000B021CF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 44F3BB3730C674B100663FA5;
+			remoteInfo = LeagueComplicationsExtension;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -126,6 +137,17 @@
 				4479616830C576B500CBF787 /* MyLeague Watch App.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		44F3BB4630C674B200663FA5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				44F3BB4530C674B200663FA5 /* LeagueComplicationsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -208,6 +230,9 @@
 		44DF79632BF7333800B308F0 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		44DF79662BF735AF00B308F0 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		44F34C452BEF30B600C25C7D /* DateConvertor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateConvertor.swift; sourceTree = "<group>"; };
+		44F3BB3830C674B100663FA5 /* LeagueComplicationsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LeagueComplicationsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		44F3BB5030C6800000663FA5 /* MyLeague Watch App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "MyLeague Watch App.entitlements"; sourceTree = "<group>"; };
+		44F3BB4B30C6750900663FA5 /* LeagueComplicationsExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LeagueComplicationsExtension.entitlements; sourceTree = "<group>"; };
 		44FC875F2BFD5BE50034E95E /* AttributedTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttributedTextView.swift; sourceTree = "<group>"; };
 		44FC87862BFDF3CB0034E95E /* ChampionSkinsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChampionSkinsView.swift; sourceTree = "<group>"; };
 		44FC87882BFDF57C0034E95E /* ChampionSkinsViewViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChampionSkinsViewViewModel.swift; sourceTree = "<group>"; };
@@ -228,12 +253,20 @@
 			);
 			target = 446531C62BFA0099000A9E09 /* LeagueWidgetExtension */;
 		};
+		44F3BB4930C674B200663FA5 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 44F3BB3730C674B100663FA5 /* LeagueComplicationsExtension */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		442945D82FA32F4600F36035 /* Storage */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Storage; sourceTree = "<group>"; };
 		442945D92FA3306C00F36035 /* Utilities */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (442945E02FA336A800F36035 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Utilities; sourceTree = "<group>"; };
 		4479615F30C576B400CBF787 /* MyLeague Watch App */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "MyLeague Watch App"; sourceTree = "<group>"; };
+		44F3BB3B30C674B100663FA5 /* LeagueComplications */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (44F3BB4930C674B200663FA5 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = LeagueComplications; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -262,6 +295,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				4479620830C62DB800CBF787 /* LeagueCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		44F3BB3530C674B100663FA5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44F3BB4D30C6756200663FA5 /* LeagueCore in Frameworks */,
+				44F3BB3A30C674B100663FA5 /* SwiftUI.framework in Frameworks */,
+				44F3BB3930C674B100663FA5 /* WidgetKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -303,6 +346,8 @@
 		441548412B47F21000B021CF = {
 			isa = PBXGroup;
 			children = (
+				44F3BB4B30C6750900663FA5 /* LeagueComplicationsExtension.entitlements */,
+				44F3BB5030C6800000663FA5 /* MyLeague Watch App.entitlements */,
 				4479622A30C63C4500CBF787 /* MyLeague-Watch-App-Info.plist */,
 				4479620630C62B4C00CBF787 /* LeagueCore */,
 				4479615830C5478200CBF787 /* Secrets.xcconfig */,
@@ -311,6 +356,7 @@
 				4415484C2B47F21000B021CF /* MyLeague */,
 				446531CC2BFA0099000A9E09 /* LeagueWidget */,
 				4479615F30C576B400CBF787 /* MyLeague Watch App */,
+				44F3BB3B30C674B100663FA5 /* LeagueComplications */,
 				4415484B2B47F21000B021CF /* Products */,
 				2E8B5A6133EB92F269A7BD31 /* Pods */,
 				A608D65AD5ED612D81BC9722 /* Frameworks */,
@@ -323,6 +369,7 @@
 				4415484A2B47F21000B021CF /* MyLeague.app */,
 				446531C72BFA0099000A9E09 /* LeagueWidgetExtension.appex */,
 				4479615E30C576B400CBF787 /* MyLeague Watch App.app */,
+				44F3BB3830C674B100663FA5 /* LeagueComplicationsExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -542,10 +589,12 @@
 				4479615A30C576B400CBF787 /* Sources */,
 				4479615B30C576B400CBF787 /* Frameworks */,
 				4479615C30C576B400CBF787 /* Resources */,
+				44F3BB4630C674B200663FA5 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				44F3BB4430C674B200663FA5 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				4479615F30C576B400CBF787 /* MyLeague Watch App */,
@@ -557,6 +606,29 @@
 			productName = "MyLeague Watch App Watch App";
 			productReference = 4479615E30C576B400CBF787 /* MyLeague Watch App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		44F3BB3730C674B100663FA5 /* LeagueComplicationsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 44F3BB4A30C674B200663FA5 /* Build configuration list for PBXNativeTarget "LeagueComplicationsExtension" */;
+			buildPhases = (
+				44F3BB3430C674B100663FA5 /* Sources */,
+				44F3BB3530C674B100663FA5 /* Frameworks */,
+				44F3BB3630C674B100663FA5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				44F3BB3B30C674B100663FA5 /* LeagueComplications */,
+			);
+			name = LeagueComplicationsExtension;
+			packageProductDependencies = (
+				44F3BB4C30C6756200663FA5 /* LeagueCore */,
+			);
+			productName = LeagueComplicationsExtension;
+			productReference = 44F3BB3830C674B100663FA5 /* LeagueComplicationsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -575,6 +647,9 @@
 						CreatedOnToolsVersion = 15.4;
 					};
 					4479615D30C576B400CBF787 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					44F3BB3730C674B100663FA5 = {
 						CreatedOnToolsVersion = 27.2;
 					};
 				};
@@ -600,6 +675,7 @@
 				441548492B47F21000B021CF /* MyLeague */,
 				446531C62BFA0099000A9E09 /* LeagueWidgetExtension */,
 				4479615D30C576B400CBF787 /* MyLeague Watch App */,
+				44F3BB3730C674B100663FA5 /* LeagueComplicationsExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -628,6 +704,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4479615C30C576B400CBF787 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		44F3BB3630C674B100663FA5 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -766,6 +849,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		44F3BB3430C674B100663FA5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -778,6 +868,11 @@
 			isa = PBXTargetDependency;
 			target = 4479615D30C576B400CBF787 /* MyLeague Watch App */;
 			targetProxy = 4479616630C576B500CBF787 /* PBXContainerItemProxy */;
+		};
+		44F3BB4430C674B200663FA5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 44F3BB3730C674B100663FA5 /* LeagueComplicationsExtension */;
+			targetProxy = 44F3BB4330C674B200663FA5 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1066,6 +1161,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "MyLeague Watch App.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 356XC3P4M8;
@@ -1084,6 +1180,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = cerf.MyLeague.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -1102,6 +1199,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "MyLeague Watch App.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 356XC3P4M8;
@@ -1120,6 +1218,81 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = cerf.MyLeague.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Release;
+		};
+		44F3BB4730C674B200663FA5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = LeagueComplicationsExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 356XC3P4M8;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LeagueComplications/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LeagueComplications;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = cerf.MyLeague.watchkitapp.LeagueComplications;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		44F3BB4830C674B200663FA5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = LeagueComplicationsExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 356XC3P4M8;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LeagueComplications/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LeagueComplications;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = cerf.MyLeague.watchkitapp.LeagueComplications;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -1172,6 +1345,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		44F3BB4A30C674B200663FA5 /* Build configuration list for PBXNativeTarget "LeagueComplicationsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				44F3BB4730C674B200663FA5 /* Debug */,
+				44F3BB4830C674B200663FA5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -1211,6 +1393,10 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 44F34C472BF0B6C800C25C7D /* XCRemoteSwiftPackageReference "DDSpiderChart" */;
 			productName = DDSpiderChart;
+		};
+		44F3BB4C30C6756200663FA5 /* LeagueCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LeagueCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

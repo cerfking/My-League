@@ -5,15 +5,8 @@
 //  Created by Sebastian on 12/6/26.
 //
 
+import LeagueCore
 import SwiftUI
-
-extension Color {
-    /// The one place the win/loss palette is defined. Blue for a win,
-    /// matching the iPhone app and League's own client.
-    static func matchResult(won: Bool) -> Color {
-        won ? .blue : .red
-    }
-}
 
 /// A small circle with W or L. The letter means color isn't the only signal.
 struct ResultBadge: View {

@@ -69,3 +69,12 @@ public struct Streak: Hashable, Sendable {
         self.length = length
     }
 }
+
+extension LeagueSnapshot {
+    /// Whether the newest game differs from `previous`'s, including when
+    /// there was no previous snapshot. The complications show the newest
+    /// game, so this is exactly when they need redrawing.
+    public func newestMatchDiffers(from previous: LeagueSnapshot?) -> Bool {
+        recentMatches.first?.id != previous?.recentMatches.first?.id
+    }
+}
