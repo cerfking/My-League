@@ -6,7 +6,9 @@
 //
 
 import LeagueCore
+import os
 import SwiftUI
+import UserNotifications
 
 @main
 struct MyLeagueWatchApp: App {
@@ -18,11 +20,14 @@ struct MyLeagueWatchApp: App {
         )
     )
     private let phone = WatchSessionManager()
+    private let notificationPresenter = NotificationPresenter()
 
     init() {
         // As early as possible, so a Riot ID sent while the app was closed
         // arrives quickly. `init` runs once per launch.
         phone.activate()
+        // The delegate is a weak reference, so the App keeps the object.
+        UNUserNotificationCenter.current().delegate = notificationPresenter
     }
 
     var body: some Scene {
@@ -39,6 +44,13 @@ struct MyLeagueWatchApp: App {
                         await model.signIn(as: player)
                     }
                 }
+        }
+        // watchOS wakes the app here for the refresh BackgroundRefresh
+        // scheduled. The work must finish within a few seconds; if it
+        // doesn't, the system cancels this task, which cancels the requests.
+        .backgroundTask(.appRefresh(BackgroundRefresh.identifier)) { [model] in
+            BackgroundRefresh.log.notice("Woken for a background refresh")
+            await model.refresh()
         }
     }
 }

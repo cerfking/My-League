@@ -14,6 +14,8 @@ struct RecentGamesPage: View {
     let fetchedAt: Date
     let lastError: RiotError?
 
+    @Environment(\.isLuminanceReduced) private var isLuminanceReduced
+
     var body: some View {
         List {
             Section {
@@ -26,12 +28,15 @@ struct RecentGamesPage: View {
                     // can be told apart while scrolling.
                     .listRowBackground(
                         Color.matchResult(won: match.didWin)
-                            .opacity(0.25)
+                            .opacity(isLuminanceReduced ? 0.1 : 0.25)
                             .clipShape(.rect(cornerRadius: 14))
                     )
                 }
             } footer: {
-                UpdatedFooter(fetchedAt: fetchedAt, lastError: lastError)
+                // Secondary detail: hidden in Always-On.
+                if !isLuminanceReduced {
+                    UpdatedFooter(fetchedAt: fetchedAt, lastError: lastError)
+                }
             }
         }
         .navigationTitle("Recent")

@@ -16,6 +16,8 @@ struct RootView: View {
     var isRefreshing = false
     var lastError: RiotError? = nil
     var onRefresh: () -> Void = {}
+    /// Debug builds only: see `LeagueModel.simulateNewGame()`.
+    var onSimulateNewGame: (() -> Void)? = nil
 
     var body: some View {
         NavigationStack {
@@ -32,6 +34,11 @@ struct RootView: View {
                 GameDetailView(match: match)
             }
             .toolbar {
+                if let onSimulateNewGame {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Simulate New Game", systemImage: "ladybug", action: onSimulateNewGame)
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     if isRefreshing {
                         ProgressView()
@@ -56,4 +63,9 @@ struct RootView: View {
 
 #Preview("Refreshing") {
     RootView(snapshot: .sample, isRefreshing: true)
+}
+
+#Preview("Always-On") {
+    RootView(snapshot: .sample)
+        .environment(\.isLuminanceReduced, true)
 }

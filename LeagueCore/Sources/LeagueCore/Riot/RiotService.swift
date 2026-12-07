@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 
 /// Every network call the repository makes. A protocol so tests can swap
 /// in a fake that counts calls, with no network.
@@ -30,6 +31,12 @@ struct LiveRiotService: RiotService {
     private static let regional = URL(string: "https://americas.api.riotgames.com")!
     private static let dataDragon = URL(string: "https://ddragon.leagueoflegends.com")!
 
+    /// Short, because a background refresh gets only a few seconds. A
+    /// request this slow is better given up on and retried next time.
+    private static let timeout: TimeInterval = 8
+
+    private static let log = Logger(subsystem: "cerf.MyLeague", category: "Network")
+
     func summoner(puuid: String) async throws -> SummonerDTO {
         try await riot(Self.platform.appending(path: "lol/summoner/v4/summoners/by-puuid/\(puuid)"))
     }
@@ -48,7 +55,7 @@ struct LiveRiotService: RiotService {
 
     func latestDataDragonVersion() async throws -> String {
         let url = Self.dataDragon.appending(path: "api/versions.json")
-        let versions: [String] = try await get(URLRequest(url: url, timeoutInterval: 15))
+        let versions: [String] = try await get(URLRequest(url: url, timeoutInterval: Self.timeout))
         guard let latest = versions.first else { throw RiotError.decodingFailed }
         return latest
     }
@@ -57,7 +64,7 @@ struct LiveRiotService: RiotService {
         let url = Self.dataDragon.appending(path: "cdn/\(version)/data/en_US/champion.json")
         // The version is in the URL, so the file never changes: any cached
         // copy is good. It's downloaded about once per patch.
-        let request = URLRequest(url: url, cachePolicy: .returnCacheDataElseLoad, timeoutInterval: 15)
+        let request = URLRequest(url: url, cachePolicy: .returnCacheDataElseLoad, timeoutInterval: Self.timeout)
         let list: ChampionListDTO = try await get(request)
         return list.byChampionID
     }
@@ -65,12 +72,13 @@ struct LiveRiotService: RiotService {
     // MARK: - Plumbing
 
     private func riot<T: Decodable>(_ url: URL) async throws -> T {
-        var request = URLRequest(url: url, timeoutInterval: 15)
+        var request = URLRequest(url: url, timeoutInterval: Self.timeout)
         request.setValue(apiKey, forHTTPHeaderField: "X-Riot-Token")
         return try await get(request)
     }
 
     private func get<T: Decodable>(_ request: URLRequest) async throws -> T {
+        RequestCounter.current?.increment()
         let data: Data
         let response: URLResponse
         do {
@@ -84,6 +92,8 @@ struct LiveRiotService: RiotService {
         }
 
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        // The host only: the path can contain the player's puuid.
+        Self.log.debug("\(request.url?.host() ?? "?", privacy: .public) \(status)")
         switch status {
         case 200:
             break

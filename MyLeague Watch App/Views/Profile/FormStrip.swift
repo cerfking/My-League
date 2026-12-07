@@ -14,6 +14,8 @@ struct FormStrip: View {
     /// Newest first, as stored in the snapshot.
     let matches: [MatchSummary]
 
+    @Environment(\.isLuminanceReduced) private var isLuminanceReduced
+
     var body: some View {
         HStack(spacing: 3) {
             // Identity is the match ID, so when a new game arrives the
@@ -24,6 +26,8 @@ struct FormStrip: View {
                     .frame(height: 12)
             }
         }
+        // Dimmer in Always-On; the pattern still reads.
+        .opacity(isLuminanceReduced ? 0.6 : 1)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilitySummary)
     }

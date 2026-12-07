@@ -33,18 +33,27 @@ extension EnvironmentValues {
 /// Data Dragon's CDN sends no Cache-Control header, so normal HTTP caching
 /// would keep checking with the server. Its URLs are versioned and never
 /// change, so `.returnCacheDataElseLoad` uses the cached copy whenever there is one.
+///
+/// In Always-On (wrist down) every image becomes its placeholder: bright
+/// art costs power on a dimmed screen, and nobody's looking closely.
 struct RemoteImage<Content: View, Placeholder: View>: View {
     let url: URL
     @ViewBuilder let content: (Image) -> Content
     @ViewBuilder let placeholder: () -> Placeholder
 
+    @Environment(\.isLuminanceReduced) private var isLuminanceReduced
+
     var body: some View {
-        AsyncImage(
-            request: URLRequest(url: url, cachePolicy: .returnCacheDataElseLoad, timeoutInterval: 15)
-        ) { image in
-            content(image)
-        } placeholder: {
+        if isLuminanceReduced {
             placeholder()
+        } else {
+            AsyncImage(
+                request: URLRequest(url: url, cachePolicy: .returnCacheDataElseLoad, timeoutInterval: 15)
+            ) { image in
+                content(image)
+            } placeholder: {
+                placeholder()
+            }
         }
     }
 }
