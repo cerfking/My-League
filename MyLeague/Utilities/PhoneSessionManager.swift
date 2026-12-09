@@ -8,6 +8,7 @@
 import Foundation
 import LeagueCore
 import WatchConnectivity
+import os
 
 /// Sends your Riot ID to the watch app after you sign in.
 ///
@@ -56,7 +57,7 @@ final class PhoneSessionManager: NSObject, WCSessionDelegate {
         do {
             try session.updateApplicationContext(context)
         } catch {
-            print("Couldn't send Riot ID to the watch: \(error)")
+            Logger.watch.error("Couldn't send the Riot ID to the watch: \(String(describing: error))")
         }
     }
 

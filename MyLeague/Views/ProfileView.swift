@@ -177,7 +177,6 @@ struct ProfileView: View {
             isLoading = true
             await viewModel.loadData{ _ in
                 isLoading = false
-                print("Profile task finished, summoner: \(viewModel.summoner?.puuid ?? "nil")")
             }
         }
         

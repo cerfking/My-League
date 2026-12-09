@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 struct ChampionData: Codable {
     let data: [String: Champion]
 }
@@ -136,7 +137,7 @@ class ChampionModel {
                        $0.key == id
                    }
                } catch {
-                   print("Error:", error)
+                   Logger.data.error("Couldn't load champions: \(String(describing: error))")
                    return nil
                }
     }

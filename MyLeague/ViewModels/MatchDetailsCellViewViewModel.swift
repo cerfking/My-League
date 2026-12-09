@@ -7,6 +7,7 @@
 
 import Foundation
 import Observation
+import os
 @Observable
 class MatchDetailsCellViewViewModel {
     let championModel: ChampionModel
@@ -95,7 +96,6 @@ class MatchDetailsCellViewViewModel {
     
     func getIndividualHealRatio() -> Float {
         let teamParticipants = match.info.participants.filter({$0.teamId == participant.teamId})
-        print(participant.totalHeal)
         guard let maxHeal = teamParticipants.map({ $0.totalHeal }).max() else { return 0.5 }
         return Float(participant.totalHeal) / Float(maxHeal)
     }
@@ -120,7 +120,7 @@ class MatchDetailsCellViewViewModel {
       
            
            } catch {
-            print("Error: \(error)")
+            Logger.data.error("Couldn't load the rune: \(String(describing: error))")
            }
     }
 

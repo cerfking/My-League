@@ -8,6 +8,7 @@
 import Foundation
 import Observation
 import WidgetKit
+import os
 @Observable
 class MatchHistoryViewViewModel {
     
@@ -73,7 +74,7 @@ class MatchHistoryViewViewModel {
               }
               
           } catch {
-              print("Error loading summoner: \(error)")
+              Logger.data.error("Couldn't load the summoner: \(String(describing: error))")
           }
     }
     func loadTopChampions(count: Int) async {
@@ -94,7 +95,7 @@ class MatchHistoryViewViewModel {
                   
                 }
             } catch {
-                print("Error loading champions: \(error)")
+                Logger.data.error("Couldn't load top champions: \(String(describing: error))")
             }
     }
 
@@ -102,7 +103,7 @@ class MatchHistoryViewViewModel {
             do {
                 self.matchIds = try await getMatches()
             } catch {
-                print("Error loading match IDs: \(error)")
+                Logger.data.error("Couldn't load match IDs: \(String(describing: error))")
             }
     }
 

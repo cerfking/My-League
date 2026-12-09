@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 struct SummonerData: Codable {
     let data: [String: Summoner]
 }
@@ -73,7 +74,7 @@ class SummonerModel {
             try await loadIfNeeded()
             return cachedSummonerByKey[key]
         } catch {
-            print("Error loading summoner spells: \(error)")
+            Logger.data.error("Couldn't load summoner spells: \(String(describing: error))")
         }
 
         return nil

@@ -7,8 +7,10 @@
 
 import WidgetKit
 import SwiftUI
+import os
 
 struct Provider: TimelineProvider {
+    private static let log = Logger(subsystem: "cerf.MyLeague", category: "Widget")
     private let placeholderImageURLString = "https://t3.ftcdn.net/jpg/02/48/42/64/360_F_248426448_NVKLywWqArG2ADUxDq6QprtIzsF82dMF.jpg"
 
     func getSnapshot(in context: Context, completion: @escaping (SimpleEntry) -> Void) {
@@ -75,7 +77,7 @@ struct Provider: TimelineProvider {
                let (data, _) = try await URLSession.shared.data(from: url)
                return data
            } catch {
-               print("Error fetching image data: \(error)")
+               Self.log.error("Couldn't fetch image data: \(String(describing: error))")
                return nil
            }
        }
@@ -90,7 +92,6 @@ struct Provider: TimelineProvider {
 
 struct SimpleEntry: TimelineEntry {
     let date: Date
-    //  let configuration: ConfigurationAppIntent
     let imageData: Data?
     //  let summoner: SummonerDTO?
     let profileImageData: Data?
@@ -166,20 +167,6 @@ struct LeagueWidget: Widget {
         .contentMarginsDisabled() // Here
     }
 }
-
-//extension ConfigurationAppIntent {
-//    fileprivate static var smiley: ConfigurationAppIntent {
-//        let intent = ConfigurationAppIntent()
-//        intent.favoriteEmoji = "😀"
-//        return intent
-//    }
-//    
-//    fileprivate static var starEyes: ConfigurationAppIntent {
-//        let intent = ConfigurationAppIntent()
-//        intent.favoriteEmoji = "🤩"
-//        return intent
-//    }
-//}
 
 #Preview(as: .systemMedium) {
     LeagueWidget()
