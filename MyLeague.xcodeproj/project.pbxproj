@@ -53,7 +53,6 @@
 		44B5FEF32B62255100793BF5 /* MatchDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44B5FEF22B62255100793BF5 /* MatchDetailsView.swift */; };
 		44B5FEF52B62395B00793BF5 /* MatchDetailsCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44B5FEF42B62395B00793BF5 /* MatchDetailsCellView.swift */; };
 		44B641B32BED8E0F0051C2F5 /* MatchDetailsViewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44B641B22BED8E0F0051C2F5 /* MatchDetailsViewViewModel.swift */; };
-		44B641BC2BED96150051C2F5 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 44B641BB2BED96150051C2F5 /* Kingfisher */; };
 		44B8421C2B4E0D4B00F1B4CF /* MatchHistoryViewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44B8421B2B4E0D4B00F1B4CF /* MatchHistoryViewViewModel.swift */; };
 		44BF9C4B2B5DEB3800B0366D /* ChampionMasteryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44BF9C4A2B5DEB3800B0366D /* ChampionMasteryModel.swift */; };
 		44BF9C4E2B5E2E9500B0366D /* MatchCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44BF9C4D2B5E2E9500B0366D /* MatchCardView.swift */; };
@@ -64,7 +63,6 @@
 		44CD56372BF1FF2100DBE3A4 /* PlaceholderContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CD56362BF1FF2100DBE3A4 /* PlaceholderContent.swift */; };
 		44DF79652BF7333800B308F0 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 44DF79642BF7333800B308F0 /* Localizable.strings */; };
 		44F34C462BEF30B600C25C7D /* DateConvertor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44F34C452BEF30B600C25C7D /* DateConvertor.swift */; };
-		44F34C492BF0B6C800C25C7D /* DDSpiderChart in Frameworks */ = {isa = PBXBuildFile; productRef = 44F34C482BF0B6C800C25C7D /* DDSpiderChart */; };
 		44F3BB3930C674B100663FA5 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 446531C82BFA0099000A9E09 /* WidgetKit.framework */; };
 		44F3BB3A30C674B100663FA5 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 446531CA2BFA0099000A9E09 /* SwiftUI.framework */; };
 		44F3BB4530C674B200663FA5 /* LeagueComplicationsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 44F3BB3830C674B100663FA5 /* LeagueComplicationsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -74,8 +72,9 @@
 		44FC878B2BFDF7090034E95E /* SingleSkinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FC878A2BFDF7090034E95E /* SingleSkinView.swift */; };
 		44FEB4882FA99DB500D7D23D /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FEB4872FA99DAB00D7D23D /* ProfileView.swift */; };
 		44FEB48A2FA99E3300D7D23D /* ProfileViewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FEB4892FA99E3300D7D23D /* ProfileViewViewModel.swift */; };
-		54416D3442E002306316F9F1 /* Pods_MyLeague.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0EA2A104B72DCAD6CFA50AD /* Pods_MyLeague.framework */; };
 		A9ED722EEFB04D5EB649888B /* RiotAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEFEC96318B84852B7CB9644 /* RiotAPIClient.swift */; };
+		00BB5DB5144ECE26A44F27DC /* RemoteImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D3B41E9A0568E688FC602B /* RemoteImage.swift */; };
+		DEC4E1E4CA97F955B918B0EC /* SpiderChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C604364A3007E9CB25C182 /* SpiderChart.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -211,10 +210,9 @@
 		44FC878A2BFDF7090034E95E /* SingleSkinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SingleSkinView.swift; sourceTree = "<group>"; };
 		44FEB4872FA99DAB00D7D23D /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		44FEB4892FA99E3300D7D23D /* ProfileViewViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewViewModel.swift; sourceTree = "<group>"; };
-		56D5C93E8ECC641201408E39 /* Pods-MyLeague.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyLeague.release.xcconfig"; path = "Target Support Files/Pods-MyLeague/Pods-MyLeague.release.xcconfig"; sourceTree = "<group>"; };
-		9F10F29900E620BA9CDF182C /* Pods-MyLeague.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyLeague.debug.xcconfig"; path = "Target Support Files/Pods-MyLeague/Pods-MyLeague.debug.xcconfig"; sourceTree = "<group>"; };
 		DEFEC96318B84852B7CB9644 /* RiotAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiotAPIClient.swift; sourceTree = "<group>"; };
-		F0EA2A104B72DCAD6CFA50AD /* Pods_MyLeague.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MyLeague.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		98D3B41E9A0568E688FC602B /* RemoteImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteImage.swift; sourceTree = "<group>"; };
+		D7C604364A3007E9CB25C182 /* SpiderChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpiderChart.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -246,10 +244,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				44B641BC2BED96150051C2F5 /* Kingfisher in Frameworks */,
-				54416D3442E002306316F9F1 /* Pods_MyLeague.framework in Frameworks */,
 				447962B730C6532900CBF787 /* LeagueCore in Frameworks */,
-				44F34C492BF0B6C800C25C7D /* DDSpiderChart in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -292,15 +287,6 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
-		2E8B5A6133EB92F269A7BD31 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				9F10F29900E620BA9CDF182C /* Pods-MyLeague.debug.xcconfig */,
-				56D5C93E8ECC641201408E39 /* Pods-MyLeague.release.xcconfig */,
-			);
-			path = Pods;
-			sourceTree = "<group>";
-		};
 		441327792B5D017400DF0FCB /* Models */ = {
 			isa = PBXGroup;
 			children = (
@@ -330,7 +316,6 @@
 				4479615F30C576B400CBF787 /* MyLeague Watch App */,
 				44F3BB3B30C674B100663FA5 /* LeagueComplications */,
 				4415484B2B47F21000B021CF /* Products */,
-				2E8B5A6133EB92F269A7BD31 /* Pods */,
 				A608D65AD5ED612D81BC9722 /* Frameworks */,
 			);
 			sourceTree = "<group>";
@@ -449,6 +434,8 @@
 		44BF9C4C2B5E2E5B00B0366D /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				D7C604364A3007E9CB25C182 /* SpiderChart.swift */,
+				98D3B41E9A0568E688FC602B /* RemoteImage.swift */,
 				446531B82BF9801E000A9E09 /* ChampionView */,
 				4415485B2B47FE0F00B021CF /* MatchHistoryView.swift */,
 				44FEB4872FA99DAB00D7D23D /* ProfileView.swift */,
@@ -473,7 +460,6 @@
 		A608D65AD5ED612D81BC9722 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				F0EA2A104B72DCAD6CFA50AD /* Pods_MyLeague.framework */,
 				446531C82BFA0099000A9E09 /* WidgetKit.framework */,
 				446531CA2BFA0099000A9E09 /* SwiftUI.framework */,
 			);
@@ -487,11 +473,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 441548582B47F21100B021CF /* Build configuration list for PBXNativeTarget "MyLeague" */;
 			buildPhases = (
-				A83E420B3EAB4E783EF35293 /* [CP] Check Pods Manifest.lock */,
 				441548462B47F21000B021CF /* Sources */,
 				441548472B47F21000B021CF /* Frameworks */,
 				441548482B47F21000B021CF /* Resources */,
-				4C23C692DD32A4DD9FAEF271 /* [CP] Embed Pods Frameworks */,
 				446531DC2BFA009A000A9E09 /* Embed Foundation Extensions */,
 				4479616C30C576B500CBF787 /* Embed Watch Content */,
 			);
@@ -507,8 +491,6 @@
 			);
 			name = MyLeague;
 			packageProductDependencies = (
-				44B641BB2BED96150051C2F5 /* Kingfisher */,
-				44F34C482BF0B6C800C25C7D /* DDSpiderChart */,
 				447962B630C6532900CBF787 /* LeagueCore */,
 			);
 			productName = MyLeague;
@@ -614,10 +596,6 @@
 				"zh-Hans",
 			);
 			mainGroup = 441548412B47F21000B021CF;
-			packageReferences = (
-				44B641BA2BED96150051C2F5 /* XCRemoteSwiftPackageReference "Kingfisher" */,
-				44F34C472BF0B6C800C25C7D /* XCRemoteSwiftPackageReference "DDSpiderChart" */,
-			);
 			productRefGroup = 4415484B2B47F21000B021CF /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -666,49 +644,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		4C23C692DD32A4DD9FAEF271 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MyLeague/Pods-MyLeague-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			inputPaths = (
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MyLeague/Pods-MyLeague-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MyLeague/Pods-MyLeague-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		A83E420B3EAB4E783EF35293 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-MyLeague-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -716,6 +651,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DEC4E1E4CA97F955B918B0EC /* SpiderChart.swift in Sources */,
+				00BB5DB5144ECE26A44F27DC /* RemoteImage.swift in Sources */,
 				443943CF2C0059BF00386193 /* TopChampionsView.swift in Sources */,
 				4442FE5F2C06CEEC00C69461 /* RuneModel.swift in Sources */,
 				446531B52BF86B77000A9E09 /* ItemDetailsView.swift in Sources */,
@@ -880,7 +817,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -940,7 +877,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -952,7 +889,6 @@
 		};
 		441548592B47F21100B021CF /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9F10F29900E620BA9CDF182C /* Pods-MyLeague.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -993,7 +929,6 @@
 		};
 		4415485A2B47F21100B021CF /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 56D5C93E8ECC641201408E39 /* Pods-MyLeague.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1046,7 +981,7 @@
 				INFOPLIST_FILE = LeagueWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LeagueWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1076,7 +1011,7 @@
 				INFOPLIST_FILE = LeagueWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LeagueWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1293,22 +1228,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		44B641BA2BED96150051C2F5 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 7.11.0;
-			};
-		};
-		44F34C472BF0B6C800C25C7D /* XCRemoteSwiftPackageReference "DDSpiderChart" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/dadalar/DDSpiderChart";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.6.0;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1319,16 +1238,6 @@
 		447962B630C6532900CBF787 /* LeagueCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = LeagueCore;
-		};
-		44B641BB2BED96150051C2F5 /* Kingfisher */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 44B641BA2BED96150051C2F5 /* XCRemoteSwiftPackageReference "Kingfisher" */;
-			productName = Kingfisher;
-		};
-		44F34C482BF0B6C800C25C7D /* DDSpiderChart */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 44F34C472BF0B6C800C25C7D /* XCRemoteSwiftPackageReference "DDSpiderChart" */;
-			productName = DDSpiderChart;
 		};
 		44F3BB4C30C6756200663FA5 /* LeagueCore */ = {
 			isa = XCSwiftPackageProductDependency;

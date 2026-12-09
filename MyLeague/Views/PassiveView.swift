@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Kingfisher
 
 struct PassiveView: View {
     @EnvironmentObject var versionManager: VersionManager
@@ -16,7 +15,7 @@ struct PassiveView: View {
     }
     
     var body: some View {
-        KFImage(URL(string:"https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/passive/\(passive.image.full)"))
+        RemoteImage(URL(string:"https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/passive/\(passive.image.full)"))
             .resizable()
             .scaledToFit()
 

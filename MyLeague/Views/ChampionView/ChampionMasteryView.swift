@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Kingfisher
 
 struct ChampionMasteryView: View {
     let viewModel: ChampionMasteryViewViewModel
@@ -22,17 +21,17 @@ struct ChampionMasteryView: View {
             HStack {
                 if let championMastery = viewModel.championMastery {
                     if championMastery.championLevel == 1 {
-                        KFImage(URL(string: "https://wiki.leagueoflegends.com/en-us/images/Champion_Mastery_Level_1_Flair_old.png"))
+                        RemoteImage(URL(string: "https://wiki.leagueoflegends.com/en-us/images/Champion_Mastery_Level_1_Flair_old.png"))
                             .resizable()
                             .scaledToFit()
                             .frame(width: 50, height: 50)
                     } else if championMastery.championLevel >= 7 {
-                        KFImage(URL(string: "https://wiki.leagueoflegends.com/en-us/images/Champion_Mastery_Level_7_Flair_old.png"))
+                        RemoteImage(URL(string: "https://wiki.leagueoflegends.com/en-us/images/Champion_Mastery_Level_7_Flair_old.png"))
                             .resizable()
                             .scaledToFit()
                             .frame(width: 50, height: 50)
                     } else {
-                        KFImage(URL(string: "https://wiki.leagueoflegends.com/en-us/images/Champion_Mastery_Level_\(championMastery.championLevel)_Flair_old.png"))
+                        RemoteImage(URL(string: "https://wiki.leagueoflegends.com/en-us/images/Champion_Mastery_Level_\(championMastery.championLevel)_Flair_old.png"))
                             .resizable()
                             .scaledToFit()
                             .frame(width: 50, height: 50)

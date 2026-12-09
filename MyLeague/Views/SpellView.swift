@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Kingfisher
 
 struct SpellView: View {
     @EnvironmentObject var versionManager: VersionManager
@@ -16,7 +15,7 @@ struct SpellView: View {
     }
     var body: some View {
        // ZStack(alignment: .bottomTrailing) {
-        KFImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/spell/\(spell.image.full)"))
+        RemoteImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/spell/\(spell.image.full)"))
                 .resizable()
                 .scaledToFit()
             

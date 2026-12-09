@@ -21,6 +21,7 @@
 "Damage-String" = "伤害";
 "DamageTaken-String" = "承伤";
 "Heal-String" = "治疗";
+"KillParticipation-String" = "参团";
 
 "Attributes-String" = "属性";
 "Level-String%@" = "等级：%@";
