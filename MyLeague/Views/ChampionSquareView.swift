@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Kingfisher
 
 struct ChampionSquareView: View {
     @EnvironmentObject var versionManager: VersionManager
@@ -17,7 +16,7 @@ struct ChampionSquareView: View {
     var body: some View {
         
         
-        KFImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/champion/\(champion.image.full)"))
+        RemoteImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/champion/\(champion.image.full)"))
         
             .resizable()
             .scaleEffect(1.1)

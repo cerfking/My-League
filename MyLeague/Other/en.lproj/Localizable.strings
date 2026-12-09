@@ -20,6 +20,7 @@
 "Damage-String" = "Damage";
 "DamageTaken-String" = "Damage Taken";
 "Heal-String" = "Heal";
+"KillParticipation-String" = "Kill Participation";
 
 "Attributes-String" = "Attributes";
 "Level-String%@" = "Level: %@";

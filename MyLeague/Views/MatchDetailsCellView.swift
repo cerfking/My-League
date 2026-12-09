@@ -6,8 +6,6 @@
 //
 
 import SwiftUI
-import Kingfisher
-import DDSpiderChart
 struct MatchDetailsCellView: View {
     @EnvironmentObject var versionManager: VersionManager
     @State private var isExpanded: Bool = false
@@ -18,14 +16,9 @@ struct MatchDetailsCellView: View {
     @State private var selectedChampionId: String?
     @State private var selectedProfileAccount: AccountDto?
     
-    private var chartAxes: [String] {
-         [
-             NSLocalizedString("Income-String", comment: ""),
-             NSLocalizedString("Damage-String", comment: ""),
-             NSLocalizedString("DamageTaken-String", comment: ""),
-             NSLocalizedString("Heal-String", comment: "")
-         ]
-     }
+    /// Chart and legend colors: the player in teal, their team's average in coral.
+    private static let individualColor = Color(red: 0.25, green: 0.8, blue: 0.8)
+    private static let teamColor = Color(red: 0.95, green: 0.45, blue: 0.35)
 
 
     init(viewModel: MatchDetailsCellViewViewModel) {
@@ -116,7 +109,7 @@ struct MatchDetailsCellView: View {
                                         EmptyView()
                                     }
                              //   if let rune = viewModel.rune {
-                                KFImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/img/\(viewModel.rune?.icon ?? "")"))
+                                RemoteImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/img/\(viewModel.rune?.icon ?? "")"))
                                         .resizable()
                                         .scaledToFit()
 
@@ -148,38 +141,21 @@ struct MatchDetailsCellView: View {
                 if isExpanded {
                     HStack {
                         VStack(alignment: .leading) {
-                            HStack {
-                                Rectangle()
-                                      .aspectRatio(1.0, contentMode: .fit)
-                                      .foregroundColor(.cyan.opacity(0.55))
-                                      .frame(width: 10)
-                                Text("Individual-String")
-                                    .font(.footnote)
-                                    .padding(.trailing)
-                                Rectangle()
-                                      .aspectRatio(1.0, contentMode: .fit)
-                                      .foregroundColor(.orange.opacity(0.25))
-                                      .frame(width: 10)
-                                Text("Teammates-String")
-                                    .font(.footnote)
+                            HStack(spacing: 12) {
+                                ChartLegendItem(title: "Individual-String", color: Self.individualColor)
+                                ChartLegendItem(title: "Teammates-String", color: Self.teamColor)
                             }
                             .padding(.top)
-                            DDSpiderChart(
-                                axes: chartAxes,
-                                values: [
-                                    DDSpiderChartEntries(values: [viewModel.getTeamIncomeRatio(), viewModel.getTeamDamageRatio(), viewModel.getTeamDamageTakenRatio(), viewModel.getTeamHealRatio()], color: Color.orange.opacity(0.25)),
-                                    DDSpiderChartEntries(values: [viewModel.getIndividualIncomeRatio(), viewModel.getIndividualDamageRatio(), viewModel.getIndividualDamageTakenRatio(), viewModel.getIndividualHealRatio()], color: Color.cyan.opacity(0.55)),
-                                ],
-                                circleCount: 10,
-                        
-                                fontTitle: .boldSystemFont(ofSize: 18),
-                                textColor: .secondary
-                                
+                            let stats = viewModel.chartStats
+                            SpiderChart(
+                                axes: stats.map { .init(name: $0.name, value: $0.value) },
+                                series: [
+                                    .init(values: stats.map(\.teamAverage), color: Self.teamColor),
+                                    .init(values: stats.map(\.individual), color: Self.individualColor),
+                                ]
                             )
-                            .frame(width: 150, height: 150)
-                            .scaleEffect(0.5)
-                            .offset(x: -10)
-                            .padding()
+                            .frame(width: 190, height: 180)
+                            .padding(.vertical, 8)
                         }
                        
                         VStack(alignment: .leading, spacing: 6) {
@@ -233,5 +209,22 @@ struct MatchDetailsCellView: View {
             await viewModel.loadSummonerSpells()
         }
    
+    }
+}
+
+/// A legend entry: a swatch styled like its chart shape, then the title.
+private struct ChartLegendItem: View {
+    let title: LocalizedStringKey
+    let color: Color
+
+    var body: some View {
+        HStack(spacing: 6) {
+            RoundedRectangle(cornerRadius: 2)
+                .fill(color.opacity(0.25))
+                .stroke(color, lineWidth: 1.5)
+                .frame(width: 10, height: 10)
+            Text(title)
+                .font(.footnote)
+        }
     }
 }

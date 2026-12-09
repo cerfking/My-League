@@ -160,16 +160,12 @@ struct ChampionView: View {
         .sheet(isPresented: $isPresented) {
             if let selectedSpell = viewModel.selectedSpell {
                 PlaceholderContent(isPresented: $isPresented, viewModel: SpellDetailsViewViewModel(champion: viewModel.champion, spell: selectedSpell))
-                    .presentationDetents([.fraction(0.75)])
-                    .presentationBackground(.thinMaterial)
-                    .presentationCornerRadius(50)
+                    .presentationDetents([.medium])
                     .environmentObject(self.versionManager)
             }
             else if let selectedPassive = viewModel.selectedPassive {
                 PlaceholderContent(isPresented: $isPresented, viewModel: SpellDetailsViewViewModel(champion: viewModel.champion, passive: selectedPassive))
-                    .presentationDetents([.fraction(0.75)])
-                    .presentationBackground(.thinMaterial)
-                    .presentationCornerRadius(50)
+                    .presentationDetents([.medium])
                     .environmentObject(self.versionManager)
             }
            

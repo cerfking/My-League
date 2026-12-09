@@ -35,7 +35,7 @@ struct ChampionSkinsView: View {
                                         .font(.callout)
                                         .bold()
                                 }.id(skin.num)
-                                    .frame(width: UIScreen.main.bounds.width * 0.6)
+                                    .frame(width: proxy.size.width * 0.6)
                                
                                   //  .containerRelativeFrame(.horizontal, count: 1, spacing: 10)
                                     
@@ -52,7 +52,7 @@ struct ChampionSkinsView: View {
                         }
 
                     }
-                    .padding(.horizontal, (proxy.size.width - UIScreen.main.bounds.width * 0.6)/2)
+                    .padding(.horizontal, proxy.size.width * 0.2) // centers the first and last skin
                     .scrollTargetLayout()
                 }
                 .scrollIndicators(.never)

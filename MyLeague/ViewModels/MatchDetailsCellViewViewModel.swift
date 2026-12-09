@@ -41,75 +41,48 @@ class MatchDetailsCellViewViewModel {
          )
      }
     
-    func getIndividualIncomeRatio() -> Float {
-        let teamParticipants = match.info.participants.filter({$0.teamId == participant.teamId})
-       
-        guard let maxIncome = teamParticipants.map({ $0.goldEarned }).max() else { return 0.5 }
-        return Float(participant.goldEarned) / Float(maxIncome)
+    /// One stat on the match chart.
+    struct ChartStat {
+        let name: LocalizedStringResource
+        /// The player's own value, formatted for display.
+        let value: String
+        /// The player's value against the team's best: 1 means the best on the team.
+        let individual: Float
+        /// The team's average against the team's best.
+        let teamAverage: Float
     }
-    
-    func getTeamIncomeRatio() -> Float {
-        let teamParticipants = match.info.participants.filter({$0.teamId == participant.teamId})
-        let totalIncome = teamParticipants.reduce(0) { $0 + $1.goldEarned}
-        
-        let averageIncome = Float(totalIncome) / Float(teamParticipants.count)
-       
-        guard let maxIncome = teamParticipants.map({ $0.goldEarned }).max() else { return 0.5 }
-      
-        return averageIncome / Float(maxIncome)
+
+    /// The stats on the match chart, clockwise from the top.
+    var chartStats: [ChartStat] {
+        let team = match.info.participants.filter { $0.teamId == participant.teamId }
+        let teamKills = team.reduce(0) { $0 + $1.kills }
+
+        func stat(_ name: LocalizedStringResource, _ measure: (ParticipantDto) -> Double, format: (Double) -> String) -> ChartStat {
+            let values = team.map(measure)
+            let best = values.max() ?? 0
+            let average = values.isEmpty ? 0 : values.reduce(0, +) / Double(values.count)
+            let own = measure(participant)
+            return ChartStat(
+                name: name,
+                value: format(own),
+                individual: best > 0 ? Float(own / best) : 0,
+                teamAverage: best > 0 ? Float(average / best) : 0
+            )
+        }
+        let whole: (Double) -> String = { Int($0).formatted() }
+
+        return [
+            stat("KillParticipation-String", { teamKills > 0 ? Double($0.kills + $0.assists) / Double(teamKills) : 0 },
+                 format: { $0.formatted(.percent.precision(.fractionLength(1))) }),
+            stat("Income-String", { Double($0.goldEarned) }, format: whole),
+            stat("KDA", { Double($0.kills + $0.assists) / Double(max($0.deaths, 1)) },
+                 format: { $0.formatted(.number.precision(.fractionLength(1))) }),
+            stat("DamageTaken-String", { Double($0.totalDamageTaken) }, format: whole),
+            stat("Damage-String", { Double($0.totalDamageDealtToChampions) }, format: whole),
+            stat("Heal-String", { Double($0.totalHeal) }, format: whole),
+        ]
     }
-    
-    
-    func getIndividualDamageRatio() -> Float {
-        let teamParticipants = match.info.participants.filter({$0.teamId == participant.teamId})
-       
-        guard let maxDamage = teamParticipants.map({ $0.totalDamageDealtToChampions }).max() else { return 0.5 }
-        return Float(participant.totalDamageDealtToChampions) / Float(maxDamage)
-    }
-    
-    func getTeamDamageRatio() -> Float {
-        let teamParticipants = match.info.participants.filter({$0.teamId == participant.teamId})
-        let totalDamage = teamParticipants.reduce(0) { $0 + $1.totalDamageDealtToChampions}
-        let averageDamage = Float(totalDamage) / Float(teamParticipants.count)
-       
-        guard let maxDamage = teamParticipants.map({ $0.totalDamageDealtToChampions }).max() else { return 0.5 }
-      
-        return averageDamage / Float(maxDamage)
-    }
-    
-    func getIndividualDamageTakenRatio() -> Float {
-        let teamParticipants = match.info.participants.filter({$0.teamId == participant.teamId})
-       
-        guard let maxDamageTaken = teamParticipants.map({ $0.totalDamageTaken }).max() else { return 0.5 }
-        return Float(participant.totalDamageTaken) / Float(maxDamageTaken)
-    }
-    
-    func getTeamDamageTakenRatio() -> Float {
-        let teamParticipants = match.info.participants.filter({$0.teamId == participant.teamId})
-        let totalDamageTaken = teamParticipants.reduce(0) { $0 + $1.totalDamageTaken}
-        let averageDamage = Float(totalDamageTaken) / Float(teamParticipants.count)
-       
-        guard let maxDamageTaken = teamParticipants.map({ $0.totalDamageTaken }).max() else { return 0.5 }
-      
-        return averageDamage / Float(maxDamageTaken)
-    }
-    
-    func getIndividualHealRatio() -> Float {
-        let teamParticipants = match.info.participants.filter({$0.teamId == participant.teamId})
-        guard let maxHeal = teamParticipants.map({ $0.totalHeal }).max() else { return 0.5 }
-        return Float(participant.totalHeal) / Float(maxHeal)
-    }
-    
-    func getTeamHealRatio() -> Float {
-        let teamParticipants = match.info.participants.filter({$0.teamId == participant.teamId})
-        let totalHeal = teamParticipants.reduce(0) { $0 + $1.totalHeal}
-        let averageHeal = Float(totalHeal) / Float(teamParticipants.count)
-       
-        guard let maxHeal = teamParticipants.map({ $0.totalHeal }).max() else { return 0.5 }
-      
-        return averageHeal / Float(maxHeal)
-    }
-    
+
     func loadRune() async {
         do {
             let rune = try await runeModel.getRuneFromId(id: self.participant.perks.styles[0].selections[0].perk)

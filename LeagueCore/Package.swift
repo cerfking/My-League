@@ -7,7 +7,7 @@ let package = Package(
     name: "LeagueCore",
     platforms: [
         .watchOS(.v27),
-        .iOS(.v17),
+        .iOS(.v27),
         // Only so `swift test` can run on the Mac.
         .macOS(.v15),
     ],

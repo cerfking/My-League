@@ -72,7 +72,7 @@ struct MatchDetailsView: View {
                                 ZStack {
                                     Circle()
                                         .foregroundColor(viewModel.participant.win ? .blue : .red)
-                                        .frame(width: UIScreen.main.bounds.width * 0.12)
+                                        .containerRelativeFrame(.horizontal) { width, _ in width * 0.12 }
                                     Text("Team-String")
                                         .foregroundStyle(.white)
                                         .bold()
@@ -94,7 +94,7 @@ struct MatchDetailsView: View {
                                 ZStack {
                                     Circle()
                                         .foregroundColor(viewModel.participant.win ? .red : .blue)
-                                        .frame(width: UIScreen.main.bounds.width * 0.12)
+                                        .containerRelativeFrame(.horizontal) { width, _ in width * 0.12 }
                                     Text("Enemy-String")
                                         .foregroundStyle(.white)
                                         .bold()

@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Kingfisher
 struct MatchCardView: View {
     @State var viewModel: MatchCardViewViewModel
     @EnvironmentObject var versionManager: VersionManager
@@ -114,7 +113,7 @@ struct MatchCardView: View {
                                   
                                     HStack {
                                         if let summoner1 = viewModel.summoner1 {
-                                            KFImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/spell/\(summoner1.id).png"))
+                                            RemoteImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/spell/\(summoner1.id).png"))
                                                 .resizable()
                                                 .scaledToFit()
                                                 
@@ -123,7 +122,7 @@ struct MatchCardView: View {
                                            
                                         }
                                         if let summoner2 = viewModel.summoner2 {
-                                            KFImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/spell/\(summoner2.id).png"))
+                                            RemoteImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/spell/\(summoner2.id).png"))
                                                 .resizable()
                                                 .scaledToFit()
                                                 

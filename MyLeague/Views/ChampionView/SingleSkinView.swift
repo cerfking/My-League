@@ -8,7 +8,6 @@
 
 
 import SwiftUI
-import Kingfisher
 
 struct SingleSkinView: View {
     @EnvironmentObject var versionManager: VersionManager
@@ -21,7 +20,7 @@ struct SingleSkinView: View {
     var body: some View {
         
         
-        KFImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/\(champion.id)_\(num).jpg"))
+        RemoteImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/\(champion.id)_\(num).jpg"))
         
             .resizable()
           

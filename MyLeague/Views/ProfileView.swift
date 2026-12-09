@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Kingfisher
 struct ProfileView: View {
     @EnvironmentObject var versionManager: VersionManager
    
@@ -39,7 +38,7 @@ struct ProfileView: View {
                                     VStack {
                                     
                                         ZStack(alignment: .bottom) {
-                                            KFImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/profileicon/\(summoner.profileIconId).png"))
+                                            RemoteImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/profileicon/\(summoner.profileIconId).png"))
                                                 .resizable()
                                                 .scaledToFit()
                                                 .aspectRatio(contentMode: .fit)
@@ -81,7 +80,7 @@ struct ProfileView: View {
                                         .bold()
                                     Spacer()
                                 }
-                                .padding(.leading,UIScreen.main.bounds.width * 0.08)
+                                .containerRelativeFrame(.horizontal) { width, _ in width * 0.84 } // 8% in from each side
                                 
                                 HStack {
                                     ForEach(viewModel.champions, id: \.id) { champion in
@@ -89,7 +88,8 @@ struct ProfileView: View {
                                         
                                         NavigationLink(destination: ChampionView(viewModel: ChampionViewViewModel(champion: champion))) {
                                             ChampionSquareView(champion: champion)
-                                                .frame(width: UIScreen.main.bounds.width * 0.18, height:  UIScreen.main.bounds.width * 0.18)
+                                                .aspectRatio(1, contentMode: .fit)
+                                                .containerRelativeFrame(.horizontal) { width, _ in width * 0.18 }
                                                 .padding(.horizontal)
                                                
                                                 
@@ -131,9 +131,8 @@ struct ProfileView: View {
                                                 summonerModel: viewModel.summonerModel
                                             ) {
                                                 MatchCardView(viewModel: cardVM)
-                                                    .frame(width: UIScreen.main.bounds.width * 0.9)
+                                                    .containerRelativeFrame(.horizontal) { width, _ in width * 0.9 }
                                                     .padding(.top)
-                                                    .padding(.horizontal, UIScreen.main.bounds.width * 0.05)
                                             }
                                           
                                              

@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Kingfisher
 struct ItemView: View {
     @EnvironmentObject var versionManager: VersionManager
     private let itemId: Int
@@ -14,7 +13,7 @@ struct ItemView: View {
         self.itemId = itemId
     }
     var body: some View {
-        KFImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/item/\(itemId).png"))
+        RemoteImage(URL(string: "https://ddragon.leagueoflegends.com/cdn/\(versionManager.version)/img/item/\(itemId).png"))
             .resizable()
             .scaledToFit()
             .aspectRatio(contentMode: .fit)

@@ -35,13 +35,16 @@ class SpellDetailsViewViewModel {
     init(champion: Champion, spell: ChampionSpell) {
         self.champion = champion
         self.spell = spell
-      //  self.videoURL = URL(string: "https://d28xe8vt774jo5.cloudfront.net/champion-abilities/\(calculateKey(championKey: champion.key))/ability_\(calculateKey(championKey: champion.key))_P1.webm")
-        self.videoURL = URL(string: "https://d28xe8vt774jo5.cloudfront.net/champion-abilities/\(calculateKey(championKey: champion.key))/ability_\(calculateKey(championKey: champion.key))_\(spell.id.last ?? "Q")1.webm")
-        
+        // Clips are named by slot (Q, W, E, R), which is the spell's position.
+        // Its ID doesn't always end in the slot letter: Corki's Q is "PhosphorusBomb".
+        let slots = ["Q", "W", "E", "R"]
+        let index = champion.spells.firstIndex { $0.id == spell.id }
+        let slot = index.flatMap { slots.indices.contains($0) ? slots[$0] : nil } ?? "Q"
+        self.videoURL = URL(string: "https://d28xe8vt774jo5.cloudfront.net/champion-abilities/\(calculateKey(championKey: champion.key))/ability_\(calculateKey(championKey: champion.key))_\(slot)1.mp4")
     }
     init(champion: Champion, passive: ChampionPassive) {
         self.champion = champion
         self.passive = passive
-        self.videoURL = URL(string: "https://d28xe8vt774jo5.cloudfront.net/champion-abilities/\(calculateKey(championKey: champion.key))/ability_\(calculateKey(championKey: champion.key))_P1.webm")
+        self.videoURL = URL(string: "https://d28xe8vt774jo5.cloudfront.net/champion-abilities/\(calculateKey(championKey: champion.key))/ability_\(calculateKey(championKey: champion.key))_P1.mp4")
     }
 }

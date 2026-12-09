@@ -23,8 +23,9 @@ struct MyLeagueApp: App {
                     try? await versionManager.fetchVersionIfNeeded()
                     
                 }
-               
+
                 .environmentObject(versionManager)
+                .asyncImageURLSession(ImageLoading.session)
         }
     }
 }
