@@ -7,6 +7,7 @@
 
 import Foundation
 import Observation
+import os
 @Observable
 class TopChampionsViewViewModel {
     private let account: AccountDto
@@ -32,7 +33,7 @@ class TopChampionsViewViewModel {
             
          
         } catch {
-             print(error)
+             Logger.data.error("Couldn't load top champions: \(String(describing: error))")
         }
         self.isLoading = false
     }

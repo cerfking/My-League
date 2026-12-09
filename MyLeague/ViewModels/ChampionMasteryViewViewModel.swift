@@ -7,6 +7,7 @@
 
 import Foundation
 import Observation
+import os
 
 @Observable
 class ChampionMasteryViewViewModel {
@@ -37,7 +38,7 @@ class ChampionMasteryViewViewModel {
             )
         } catch {
             errorMessage = "Failed to load champion mastery"
-            print(error)
+            Logger.data.error("Couldn't load champion mastery: \(String(describing: error))")
         }
 
         isLoading = false

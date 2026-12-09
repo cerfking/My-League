@@ -8,6 +8,7 @@
 import Foundation
 
 import Observation
+import os
 @Observable
 class ProfileViewViewModel {
     
@@ -41,10 +42,7 @@ class ProfileViewViewModel {
           do {
               self.summoner = try await getSummoner()
           } catch {
-              print("Error loading profile summoner")
-            print("Account: \(account.gameName)#\(account.tagLine)")
-                     print("PUUID: \(account.puuid)")
-                     print("Error: \(error)")
+              Logger.data.error("Couldn't load the summoner for \(self.account.gameName)#\(self.account.tagLine): \(String(describing: error))")
           }
     }
     func loadTopChampions(count: Int) async {
@@ -59,7 +57,7 @@ class ProfileViewViewModel {
                 }
                 self.champions = champions
             } catch {
-                print("Error loading champions: \(error)")
+                Logger.data.error("Couldn't load top champions: \(String(describing: error))")
             }
     }
 
@@ -68,7 +66,7 @@ class ProfileViewViewModel {
                 self.matchIds = try await getMatches()
             } catch {
                 self.matchIds = []
-                print("Error loading match IDs for \(account.gameName)#\(account.tagLine): \(error)")
+                Logger.data.error("Couldn't load match IDs for \(self.account.gameName)#\(self.account.tagLine): \(String(describing: error))")
                
             }
     }

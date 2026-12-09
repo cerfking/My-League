@@ -122,7 +122,7 @@ struct LoginView: View {
                 case .gamaName:
                        focusedField = .tagLine
                 default:
-                    print("Creating account…")
+                    break
                 }
             }
             .alert("Account not found", isPresented: $showAlert) {

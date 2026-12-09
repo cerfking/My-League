@@ -7,6 +7,7 @@
 
 import Foundation
 import Observation
+import os
 @Observable
 class ItemDetailsViewViewModel {
     private let versionManager: VersionManager
@@ -51,7 +52,7 @@ class ItemDetailsViewViewModel {
             try await getItemFromId()
         } catch {
             errorMessage = "Failed to load item"
-            print(error)
+            Logger.data.error("Couldn't load the item: \(String(describing: error))")
         }
 
         isLoading = false

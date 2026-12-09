@@ -7,7 +7,8 @@
 
 import Foundation
 struct ChampionMasteryDto: Codable, Identifiable {
-    let id = UUID()
+    /// A player has one mastery entry per champion, so the champion is a stable identity.
+    var id: UInt64 { championId }
     let puuid: String
     let championPointsUntilNextLevel: Int64
     let chestGranted: Bool?
