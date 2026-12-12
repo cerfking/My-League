@@ -72,9 +72,9 @@
 		44FC878B2BFDF7090034E95E /* SingleSkinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FC878A2BFDF7090034E95E /* SingleSkinView.swift */; };
 		44FEB4882FA99DB500D7D23D /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FEB4872FA99DAB00D7D23D /* ProfileView.swift */; };
 		44FEB48A2FA99E3300D7D23D /* ProfileViewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FEB4892FA99E3300D7D23D /* ProfileViewViewModel.swift */; };
-		A9ED722EEFB04D5EB649888B /* RiotAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEFEC96318B84852B7CB9644 /* RiotAPIClient.swift */; };
 		00BB5DB5144ECE26A44F27DC /* RemoteImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D3B41E9A0568E688FC602B /* RemoteImage.swift */; };
 		DEC4E1E4CA97F955B918B0EC /* SpiderChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C604364A3007E9CB25C182 /* SpiderChart.swift */; };
+		7C8E95283777F801D2744606 /* Riot.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD8448A075E0A4E532948362 /* Riot.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -210,9 +210,9 @@
 		44FC878A2BFDF7090034E95E /* SingleSkinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SingleSkinView.swift; sourceTree = "<group>"; };
 		44FEB4872FA99DAB00D7D23D /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		44FEB4892FA99E3300D7D23D /* ProfileViewViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewViewModel.swift; sourceTree = "<group>"; };
-		DEFEC96318B84852B7CB9644 /* RiotAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiotAPIClient.swift; sourceTree = "<group>"; };
 		98D3B41E9A0568E688FC602B /* RemoteImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteImage.swift; sourceTree = "<group>"; };
 		D7C604364A3007E9CB25C182 /* SpiderChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpiderChart.swift; sourceTree = "<group>"; };
+		BD8448A075E0A4E532948362 /* Riot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Riot.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -282,7 +282,7 @@
 			isa = PBXGroup;
 			children = (
 				442945D62FA32F3100F36035 /* DataDragonService.swift */,
-				DEFEC96318B84852B7CB9644 /* RiotAPIClient.swift */,
+				BD8448A075E0A4E532948362 /* Riot.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -663,7 +663,6 @@
 				44C6238B2B5F501700A1A165 /* SummonerModel.swift in Sources */,
 				4415485C2B47FE0F00B021CF /* MatchHistoryView.swift in Sources */,
 				4409AB5F2B66F39E00DAC245 /* VideoViewRepresented.swift in Sources */,
-				A9ED722EEFB04D5EB649888B /* RiotAPIClient.swift in Sources */,
 				44FC87872BFDF3CB0034E95E /* ChampionSkinsView.swift in Sources */,
 				44FC878B2BFDF7090034E95E /* SingleSkinView.swift in Sources */,
 				44FEB4882FA99DB500D7D23D /* ProfileView.swift in Sources */,
@@ -691,6 +690,7 @@
 				4497CF532B6BAE0F00CFCD55 /* ModelMap.swift in Sources */,
 				44B5FEF52B62395B00793BF5 /* MatchDetailsCellView.swift in Sources */,
 				442945D72FA32F3B00F36035 /* DataDragonService.swift in Sources */,
+				7C8E95283777F801D2744606 /* Riot.swift in Sources */,
 				4413277B2B5D018800DF0FCB /* ChampionModel.swift in Sources */,
 				4409AB692B6735C900DAC245 /* ChampionSplashView.swift in Sources */,
 				44C623892B5F428400A1A165 /* MatchCardViewViewModel.swift in Sources */,

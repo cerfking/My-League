@@ -14,12 +14,27 @@ final class DataDragonService {
     private let session: URLSession
     private let decoder = JSONDecoder()
 
-    init(session: URLSession = .shared) {
+    /// Files under /cdn/<version>/ never change, so a saved copy is always
+    /// good, and they're served from disk after the first download. The cache
+    /// is sized for championFull.json (1.4 MB): URLCache skips any response
+    /// bigger than about 5% of its disk space.
+    private static let cachingSession: URLSession = {
+        let configuration = URLSessionConfiguration.default
+        configuration.urlCache = URLCache(
+            memoryCapacity: 0,
+            diskCapacity: 64 * 1024 * 1024,
+            directory: .cachesDirectory.appending(path: "DataDragon", directoryHint: .isDirectory)
+        )
+        return URLSession(configuration: configuration)
+    }()
+
+    init(session: URLSession = cachingSession) {
         self.session = session
     }
 
     func getLatestVersion() async throws -> String {
-        let versions: [String] = try await get(path: "/api/versions.json")
+        // Changes every patch, so this one always asks the server.
+        let versions: [String] = try await get(path: "/api/versions.json", cachePolicy: .reloadIgnoringLocalCacheData)
 
         guard let latestVersion = versions.first else {
             throw MLError.decodeError
@@ -44,7 +59,10 @@ final class DataDragonService {
         try await get(path: "/cdn/\(version)/data/\(locale)/summoner.json")
     }
 
-    private func get<T: Decodable>(path: String) async throws -> T {
+    private func get<T: Decodable>(
+        path: String,
+        cachePolicy: URLRequest.CachePolicy = .returnCacheDataElseLoad
+    ) async throws -> T {
         guard var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else {
             throw MLError.invalidURL
         }
@@ -55,7 +73,7 @@ final class DataDragonService {
             throw MLError.invalidURL
         }
 
-        let (data, response) = try await session.data(from: url)
+        let (data, response) = try await session.data(for: URLRequest(url: url, cachePolicy: cachePolicy))
 
         guard let response = response as? HTTPURLResponse, response.statusCode == 200 else {
             throw MLError.responseError

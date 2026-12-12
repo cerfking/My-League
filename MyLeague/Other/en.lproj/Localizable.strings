@@ -44,3 +44,15 @@
 "CurrentLevel-String" = "Level";
 "AchievementPoints-String" = "Points";
 "Skins-String" = "Skins";
+
+/* Sign-in errors */
+"Account not found" = "Account not found";
+"Check the name and tag." = "Check the name and tag.";
+"API key expired" = "API key expired";
+"Paste a new development key into Secrets.xcconfig and rebuild." = "Paste a new development key into Secrets.xcconfig and rebuild.";
+"Too many requests" = "Too many requests";
+"Wait a minute, then try again." = "Wait a minute, then try again.";
+"You're offline" = "You're offline";
+"Check your connection, then try again." = "Check your connection, then try again.";
+"Riot is having trouble" = "Riot is having trouble";
+"Try again later." = "Try again later.";

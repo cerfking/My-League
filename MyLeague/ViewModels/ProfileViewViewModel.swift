@@ -9,13 +9,14 @@ import Foundation
 
 import Observation
 import os
+/// Another player's page, opened from a match: their profile, most-played
+/// champions and recent games. On the main actor, because the view reads
+/// all of it.
+@MainActor
 @Observable
 class ProfileViewViewModel {
-    
     let championModel: ChampionModel
     let summonerModel: SummonerModel
-  
-    private let apiClient: RiotAPIClient
     private let versionManager: VersionManager
 
     let account: AccountDto
@@ -23,81 +24,59 @@ class ProfileViewViewModel {
     var champions: [Champion] = []
     var matchIds: [String] = []
     var matches: [MatchDto] = []
-    
-    init(account: AccountDto, championModel: ChampionModel, summonerModel: SummonerModel, versionManager: VersionManager, apiClient: RiotAPIClient = .shared) {
+
+    init(account: AccountDto, championModel: ChampionModel, summonerModel: SummonerModel, versionManager: VersionManager) {
         self.account = account
         self.championModel = championModel
         self.summonerModel = summonerModel
-        self.apiClient = apiClient
         self.versionManager = versionManager
     }
-    func loadData(completion:@escaping (Bool) -> Void) async {
-        await loadSummoner()
-        await loadTopChampions(count: 3)
-        await loadMatchIds()
-        await loadMatches()
+
+    /// The profile, top champions and games don't depend on each other,
+    /// so they load at the same time.
+    func loadData(completion: @escaping (Bool) -> Void) async {
+        async let profile: Void = loadSummoner()
+        async let topChampions: Void = loadTopChampions(count: 3)
+        async let games: Void = loadMatches()
+        _ = await (profile, topChampions, games)
         completion(true)
     }
+
     func loadSummoner() async {
-          do {
-              self.summoner = try await getSummoner()
-          } catch {
-              Logger.data.error("Couldn't load the summoner for \(self.account.gameName)#\(self.account.tagLine): \(String(describing: error))")
-          }
-    }
-    func loadTopChampions(count: Int) async {
-            do {
-                let championMasteries = try await getChampionMasteried(count: count)
-                var champions: [Champion] = []
-
-                for mastery in championMasteries {
-                    if let champ = await championModel.getChampionFromId(id: String(mastery.championId)) {
-                        champions.append(champ)
-                    }
-                }
-                self.champions = champions
-            } catch {
-                Logger.data.error("Couldn't load top champions: \(String(describing: error))")
-            }
-    }
-
-    func loadMatchIds() async {
-            do {
-                self.matchIds = try await getMatches()
-            } catch {
-                self.matchIds = []
-                Logger.data.error("Couldn't load match IDs for \(self.account.gameName)#\(self.account.tagLine): \(String(describing: error))")
-               
-            }
-    }
-    
-    func loadMatches() async {
-        matches = []
-        guard !matchIds.isEmpty else {
-                return
-            }
-        for matchId in matchIds {
-            if let match = try? await getMatch(matchId: matchId) {
-                if match.info.gameMode != "STRAWBERRY" {
-                    matches.append(match)
-                }
-            }
+        do {
+            let summoner: SummonerDTO = try await Riot.api.summoner(puuid: account.puuid)
+            self.summoner = summoner
+        } catch {
+            Logger.data.error("Couldn't load the summoner for \(self.account.gameName)#\(self.account.tagLine): \(String(describing: error))")
         }
     }
-    func getSummoner() async throws -> SummonerDTO {
-        try await apiClient.getSummoner(puuid: account.puuid)
-    }
-    
-    func getMatches() async throws -> [String] {
-        try await apiClient.getMatchIds(puuid: account.puuid)
-    }
-    func getMatch(matchId: String) async throws -> MatchDto {
-        try await apiClient.getMatch(matchId: matchId)
-    }
-   
-    
-    func getChampionMasteried(count: Int) async throws -> [ChampionMasteryDto] {
-        try await apiClient.getChampionMasteries(puuid: account.puuid, count: count)
+
+    func loadTopChampions(count: Int) async {
+        do {
+            let masteries: [ChampionMasteryDto] = try await Riot.api.championMasteries(puuid: account.puuid, top: count)
+            var champions: [Champion] = []
+            for mastery in masteries {
+                if let champion = await championModel.getChampionFromId(id: String(mastery.championId)) {
+                    champions.append(champion)
+                }
+            }
+            self.champions = champions
+        } catch {
+            Logger.data.error("Couldn't load top champions: \(String(describing: error))")
+        }
     }
 
+    /// One request for the list of IDs; games already on disk (shared with
+    /// your own history, say) don't download again.
+    func loadMatches() async {
+        do {
+            let ids = try await Riot.api.matchIDs(puuid: account.puuid, count: Riot.recentMatchCount)
+            matchIds = ids
+            let loaded = try await Riot.matches.matches(ids, as: MatchDto.self)
+            // Swarm games ("STRAWBERRY") aren't shown.
+            matches = loaded.filter { $0.info.gameMode != "STRAWBERRY" }
+        } catch {
+            Logger.data.error("Couldn't load matches for \(self.account.gameName)#\(self.account.tagLine): \(String(describing: error))")
+        }
+    }
 }
