@@ -7,6 +7,7 @@
 
 import SwiftUI
 import Observation
+import LeagueCore
 
 struct LoginView: View {
     enum Field {
@@ -18,6 +19,8 @@ struct LoginView: View {
     @State var viewModel: LoginViewViewModel
     @State private var mainViewAccount: AccountDto? // Declare mainViewPuuid here
     @State private var showAlert = false
+    /// Why the last sign-in failed, for the alert.
+    @State private var signInError: (any Error)?
     @State private var isLoading = false
     @FocusState private var focusedField: Field?
  //   @ObservedObject private var keyboard = KeyboardResponder()
@@ -26,6 +29,26 @@ struct LoginView: View {
         self._viewModel = State(initialValue: viewModel)
     }
    
+    private var signInErrorTitle: LocalizedStringResource {
+        switch signInError as? RiotError {
+        case .keyRejected: "API key expired"
+        case .rateLimited: "Too many requests"
+        case .offline: "You're offline"
+        case .badResponse, .decodingFailed: "Riot is having trouble"
+        case .notFound, nil: "Account not found"
+        }
+    }
+
+    private var signInErrorHint: LocalizedStringResource {
+        switch signInError as? RiotError {
+        case .keyRejected: "Paste a new development key into Secrets.xcconfig and rebuild."
+        case .rateLimited: "Wait a minute, then try again."
+        case .offline: "Check your connection, then try again."
+        case .badResponse, .decodingFailed: "Try again later."
+        case .notFound, nil: "Check the name and tag."
+        }
+    }
+
     var body: some View {
         ZStack {
             VStack(alignment: .center) {
@@ -81,6 +104,7 @@ struct LoginView: View {
                             isLoading = false
                             showMainView = true
                         } catch {
+                            signInError = error
                             showAlert = true
                         }
                     }
@@ -125,8 +149,10 @@ struct LoginView: View {
                     break
                 }
             }
-            .alert("Account not found", isPresented: $showAlert) {
-                       Button("OK", role: .cancel) { isLoading = false }
+            .alert(Text(signInErrorTitle), isPresented: $showAlert) {
+                Button("OK", role: .cancel) { isLoading = false }
+            } message: {
+                Text(signInErrorHint)
             }
             
         

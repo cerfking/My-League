@@ -12,12 +12,10 @@ class LoginViewViewModel {
    
     var gameName: String
     var tagLine: String
-    private let apiClient: RiotAPIClient
 
-    init(gameName: String, tagLine: String, apiClient: RiotAPIClient = .shared) {
+    init(gameName: String, tagLine: String) {
         self.gameName = gameName
         self.tagLine = tagLine
-        self.apiClient = apiClient
       
     }
 
@@ -26,7 +24,7 @@ class LoginViewViewModel {
         AppGroupStorage.shared.tagLine = tagLine
 
 
-        return try await apiClient.getAccount(gameName: gameName, tagLine: tagLine)
+        return try await Riot.api.account(gameName: gameName, tagLine: tagLine)
     }
     
 }

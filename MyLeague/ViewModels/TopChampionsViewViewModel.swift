@@ -11,15 +11,13 @@ import os
 @Observable
 class TopChampionsViewViewModel {
     private let account: AccountDto
-    private let apiClient: RiotAPIClient
     let championModel: ChampionModel
     
     var topChampionMasteries = [ChampionMasteryDto]()
     var isLoading = false
-    init(account: AccountDto, championModel: ChampionModel, apiClient: RiotAPIClient = .shared) {
+    init(account: AccountDto, championModel: ChampionModel) {
         self.account = account
         self.championModel = championModel
-        self.apiClient = apiClient
     }
     
     func fetch() async throws {
@@ -50,6 +48,6 @@ class TopChampionsViewViewModel {
     
    
     func getChampionMasteried() async throws -> [ChampionMasteryDto] {
-        try await apiClient.getChampionMasteries(puuid: account.puuid)
+        try await Riot.api.championMasteries(puuid: account.puuid)
     }
 }

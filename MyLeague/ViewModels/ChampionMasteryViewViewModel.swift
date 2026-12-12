@@ -13,14 +13,12 @@ import os
 class ChampionMasteryViewViewModel {
     private let puuid: String
     private let championId: String
-    private let apiClient: RiotAPIClient
     var isLoading = false
     var errorMessage: String?
     var championMastery: ChampionMasteryDto?
-    init(puuid: String, championId: String, apiClient: RiotAPIClient = .shared) {
+    init(puuid: String, championId: String) {
         self.puuid = puuid
         self.championId = championId
-        self.apiClient = apiClient
        
     }
     
@@ -32,10 +30,11 @@ class ChampionMasteryViewViewModel {
         errorMessage = nil
 
         do {
-            championMastery = try await apiClient.getChampionMastery(
+            let mastery: ChampionMasteryDto = try await Riot.api.championMastery(
                 puuid: puuid,
-                championId: championId
+                championID: Int(championId) ?? 0
             )
+            championMastery = mastery
         } catch {
             errorMessage = "Failed to load champion mastery"
             Logger.data.error("Couldn't load champion mastery: \(String(describing: error))")

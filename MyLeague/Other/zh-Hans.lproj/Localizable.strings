@@ -45,3 +45,15 @@
 "CurrentLevel-String" = "当前等级";
 "AchievementPoints-String" = "英雄成就点数";
 "Skins-String" = "皮肤";
+
+/* Sign-in errors */
+"Account not found" = "未找到该账号";
+"Check the name and tag." = "请检查名称和标签。";
+"API key expired" = "API 密钥已过期";
+"Paste a new development key into Secrets.xcconfig and rebuild." = "请在 Secrets.xcconfig 中填入新的开发密钥并重新编译。";
+"Too many requests" = "请求过于频繁";
+"Wait a minute, then try again." = "请等一分钟后再试。";
+"You're offline" = "网络未连接";
+"Check your connection, then try again." = "请检查网络连接后再试。";
+"Riot is having trouble" = "Riot 服务器出错";
+"Try again later." = "请稍后再试。";
