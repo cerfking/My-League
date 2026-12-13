@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00BB5DB5144ECE26A44F27DC /* RemoteImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D3B41E9A0568E688FC602B /* RemoteImage.swift */; };
 		4406FA4A2BF2AEE6004FDEFE /* SpellDetailsViewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4406FA492BF2AEE6004FDEFE /* SpellDetailsViewViewModel.swift */; };
 		4406FA4C2BF34047004FDEFE /* AttributeCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4406FA4B2BF34047004FDEFE /* AttributeCellView.swift */; };
 		4409AB5F2B66F39E00DAC245 /* VideoViewRepresented.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4409AB5E2B66F39E00DAC245 /* VideoViewRepresented.swift */; };
@@ -61,6 +62,8 @@
 		44C6238B2B5F501700A1A165 /* SummonerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C6238A2B5F501700A1A165 /* SummonerModel.swift */; };
 		44CD56322BF1BF8500DBE3A4 /* MatchDetailsCellViewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CD56312BF1BF8500DBE3A4 /* MatchDetailsCellViewViewModel.swift */; };
 		44CD56372BF1FF2100DBE3A4 /* PlaceholderContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CD56362BF1FF2100DBE3A4 /* PlaceholderContent.swift */; };
+		44CED0E930CE40080081EF58 /* SessionTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CED0E830CE40010081EF58 /* SessionTimer.swift */; };
+		44CED0EB30CE53290081EF58 /* SessionTimerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CED0EA30CE53290081EF58 /* SessionTimerSheet.swift */; };
 		44DF79652BF7333800B308F0 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 44DF79642BF7333800B308F0 /* Localizable.strings */; };
 		44F34C462BEF30B600C25C7D /* DateConvertor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44F34C452BEF30B600C25C7D /* DateConvertor.swift */; };
 		44F3BB3930C674B100663FA5 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 446531C82BFA0099000A9E09 /* WidgetKit.framework */; };
@@ -72,9 +75,8 @@
 		44FC878B2BFDF7090034E95E /* SingleSkinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FC878A2BFDF7090034E95E /* SingleSkinView.swift */; };
 		44FEB4882FA99DB500D7D23D /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FEB4872FA99DAB00D7D23D /* ProfileView.swift */; };
 		44FEB48A2FA99E3300D7D23D /* ProfileViewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FEB4892FA99E3300D7D23D /* ProfileViewViewModel.swift */; };
-		00BB5DB5144ECE26A44F27DC /* RemoteImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D3B41E9A0568E688FC602B /* RemoteImage.swift */; };
-		DEC4E1E4CA97F955B918B0EC /* SpiderChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C604364A3007E9CB25C182 /* SpiderChart.swift */; };
 		7C8E95283777F801D2744606 /* Riot.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD8448A075E0A4E532948362 /* Riot.swift */; };
+		DEC4E1E4CA97F955B918B0EC /* SpiderChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C604364A3007E9CB25C182 /* SpiderChart.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -198,21 +200,23 @@
 		44C6238A2B5F501700A1A165 /* SummonerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummonerModel.swift; sourceTree = "<group>"; };
 		44CD56312BF1BF8500DBE3A4 /* MatchDetailsCellViewViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchDetailsCellViewViewModel.swift; sourceTree = "<group>"; };
 		44CD56362BF1FF2100DBE3A4 /* PlaceholderContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderContent.swift; sourceTree = "<group>"; };
+		44CED0E830CE40010081EF58 /* SessionTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTimer.swift; sourceTree = "<group>"; };
+		44CED0EA30CE53290081EF58 /* SessionTimerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTimerSheet.swift; sourceTree = "<group>"; };
 		44DC5BDF2B889026004FA90A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		44DF79632BF7333800B308F0 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		44DF79662BF735AF00B308F0 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		44F34C452BEF30B600C25C7D /* DateConvertor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateConvertor.swift; sourceTree = "<group>"; };
 		44F3BB3830C674B100663FA5 /* LeagueComplicationsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LeagueComplicationsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		44F3BB5030C6800000663FA5 /* MyLeague Watch App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "MyLeague Watch App.entitlements"; sourceTree = "<group>"; };
 		44F3BB4B30C6750900663FA5 /* LeagueComplicationsExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LeagueComplicationsExtension.entitlements; sourceTree = "<group>"; };
+		44F3BB5030C6800000663FA5 /* MyLeague Watch App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "MyLeague Watch App.entitlements"; sourceTree = "<group>"; };
 		44FC87862BFDF3CB0034E95E /* ChampionSkinsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChampionSkinsView.swift; sourceTree = "<group>"; };
 		44FC87882BFDF57C0034E95E /* ChampionSkinsViewViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChampionSkinsViewViewModel.swift; sourceTree = "<group>"; };
 		44FC878A2BFDF7090034E95E /* SingleSkinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SingleSkinView.swift; sourceTree = "<group>"; };
 		44FEB4872FA99DAB00D7D23D /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		44FEB4892FA99E3300D7D23D /* ProfileViewViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewViewModel.swift; sourceTree = "<group>"; };
 		98D3B41E9A0568E688FC602B /* RemoteImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteImage.swift; sourceTree = "<group>"; };
-		D7C604364A3007E9CB25C182 /* SpiderChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpiderChart.swift; sourceTree = "<group>"; };
 		BD8448A075E0A4E532948362 /* Riot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Riot.swift; sourceTree = "<group>"; };
+		D7C604364A3007E9CB25C182 /* SpiderChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpiderChart.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -281,6 +285,7 @@
 		26FFAB8006D74090881B1DBF /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				44CED0E830CE40010081EF58 /* SessionTimer.swift */,
 				442945D62FA32F3100F36035 /* DataDragonService.swift */,
 				BD8448A075E0A4E532948362 /* Riot.swift */,
 			);
@@ -453,6 +458,7 @@
 				4406FA4B2BF34047004FDEFE /* AttributeCellView.swift */,
 				443943CC2C004B0E00386193 /* MainView.swift */,
 				443943D22C0078A900386193 /* ChampionMastery */,
+				44CED0EA30CE53290081EF58 /* SessionTimerSheet.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -643,9 +649,6 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-/* End PBXShellScriptBuildPhase section */
-
 /* Begin PBXSourcesBuildPhase section */
 		441548462B47F21000B021CF /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -655,6 +658,7 @@
 				00BB5DB5144ECE26A44F27DC /* RemoteImage.swift in Sources */,
 				443943CF2C0059BF00386193 /* TopChampionsView.swift in Sources */,
 				4442FE5F2C06CEEC00C69461 /* RuneModel.swift in Sources */,
+				44CED0E930CE40080081EF58 /* SessionTimer.swift in Sources */,
 				446531B52BF86B77000A9E09 /* ItemDetailsView.swift in Sources */,
 				44BF9C4E2B5E2E9500B0366D /* MatchCardView.swift in Sources */,
 				44FC87892BFDF57C0034E95E /* ChampionSkinsViewViewModel.swift in Sources */,
@@ -696,6 +700,7 @@
 				44C623892B5F428400A1A165 /* MatchCardViewViewModel.swift in Sources */,
 				4409AB712B674AAC00DAC245 /* PassiveView.swift in Sources */,
 				4406FA4C2BF34047004FDEFE /* AttributeCellView.swift in Sources */,
+				44CED0EB30CE53290081EF58 /* SessionTimerSheet.swift in Sources */,
 				44BF9C502B5E5FE700B0366D /* MatchModel.swift in Sources */,
 				44CD56322BF1BF8500DBE3A4 /* MatchDetailsCellViewViewModel.swift in Sources */,
 				446531C02BF9D72A000A9E09 /* ChampionMasteryView.swift in Sources */,
@@ -1226,9 +1231,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		4479620730C62DB800CBF787 /* LeagueCore */ = {

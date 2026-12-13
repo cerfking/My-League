@@ -13,4 +13,6 @@ extension Logger {
     static let data = Logger(subsystem: "cerf.MyLeague", category: "Data")
     /// Sending the Riot ID to the watch.
     static let watch = Logger(subsystem: "cerf.MyLeague", category: "Watch")
+    /// Session timer alarms.
+    static let alarms = Logger(subsystem: "cerf.MyLeague", category: "Alarms")
 }

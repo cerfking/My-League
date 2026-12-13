@@ -11,6 +11,8 @@ import SwiftUI
 struct MyLeagueApp: App {
     @StateObject private var versionManager = VersionManager()
     
+    @State private var sessionTimer = SessionTimer()
+    
     init() {
         // Early, so the session is ready by the time you tap sign in.
         PhoneSessionManager.shared.activate()
@@ -25,6 +27,7 @@ struct MyLeagueApp: App {
                 }
 
                 .environmentObject(versionManager)
+                .environment(sessionTimer)
                 .asyncImageURLSession(ImageLoading.session)
         }
     }

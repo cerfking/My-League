@@ -29,83 +29,31 @@ struct Rune: Codable {
 }
 
 
-class RuneModel {
-   
-    private let dataDragonService: DataDragonService
-
+final class RuneModel {
     private let versionManager: VersionManager
-    
-    private var cachedRunes: [RuneReforged]?
-    
-    private var cachedVersion: String?
-    
-    private var cachedLocale: String?
-    
-    private var cachedRuneById: [Int: Rune] = [:]
-    
-    private var currentLocale: String {
-        let languageCode = Locale.current.language.languageCode?.identifier
-        return languageCode == "zh" ? "zh_CN" : "en_US"
+    /// Every rune by its ID, across all trees and slots.
+    private let cache: DataDragonCache<[Int: Rune]>
 
-       
-    }
-
-
-    
-    
-
-    
-    init(versionManager: VersionManager,dataDragonService: DataDragonService = .shared) {
+    init(versionManager: VersionManager, dataDragonService: DataDragonService = .shared) {
         self.versionManager = versionManager
-        self.dataDragonService = dataDragonService
-    }
-    
-    private func loadRunesIfNeeded(locale: String) async throws -> [RuneReforged] {
-        let version = await MainActor.run {
-            versionManager.version
-        }
-
-        if let cachedRunes,
-           cachedVersion == version,
-           cachedLocale == locale {
-            return cachedRunes
-        }
-
-        let runes = try await dataDragonService.getRunes(
-            version: version,
-            locale: locale
-        )
-
-        self.cachedRunes = runes
-        self.cachedVersion = version
-        self.cachedLocale = locale
-        
-        let runeById = Dictionary(
-            uniqueKeysWithValues: runes.flatMap { runeReforged in
-                runeReforged.slots.flatMap { slot in
-                    slot.runes.map { rune in
-                        (rune.id, rune)
+        self.cache = DataDragonCache { version, locale in
+            let runes = try await dataDragonService.getRunes(version: version, locale: locale)
+            return Dictionary(
+                uniqueKeysWithValues: runes.flatMap { runeReforged in
+                    runeReforged.slots.flatMap { slot in
+                        slot.runes.map { rune in (rune.id, rune) }
                     }
                 }
-            }
-        )
-
-        self.cachedRuneById = runeById
-
-
-        return runes
+            )
+        }
     }
 
-
     func getRuneFromId(id: Int) async throws -> Rune {
-       
-        _ = try await loadRunesIfNeeded(locale: currentLocale)
-
-          if let rune = cachedRuneById[id] {
-              return rune
-          }
-
-          throw MLError.decodeError
-    
+        let version = await versionManager.version
+        let runeById = try await cache.value(version: version, locale: DataDragonLocale.current)
+        guard let rune = runeById[id] else {
+            throw MLError.decodeError
+        }
+        return rune
     }
 }
