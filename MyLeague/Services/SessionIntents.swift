@@ -10,7 +10,6 @@ import AppIntents
 import Foundation
 import os
 
-/// Logger.alarms lives in the app target only, so the intents keep their own.
 private let intentLog = Logger(subsystem: "cerf.MyLeague", category: "Intents")
 
 enum SessionIntentError: Error {
@@ -22,7 +21,6 @@ private func parseAlarmID(from string: String) throws -> Alarm.ID {
     return id
 }
 
-/// Which process and bundle ran the intent.
 private func logRun(_ name: String, _ id: String) {
     intentLog.info("""
         \(name, privacy: .public) for \(id, privacy: .public) \
@@ -63,7 +61,6 @@ struct ResumeSessionIntent: LiveActivityIntent {
     }
 }
 
-/// "End" on the Live Activity: the session is still counting down, so remove it.
 struct EndSessionIntent: LiveActivityIntent {
     static let title: LocalizedStringResource = "End Session"
     static let isDiscoverable = false
@@ -80,7 +77,6 @@ struct EndSessionIntent: LiveActivityIntent {
     }
 }
 
-/// Stop on the alert: the alarm is ringing, so silence it.
 struct StopSessionIntent: LiveActivityIntent {
     static let title: LocalizedStringResource = "Stop Session Alarm"
     static let isDiscoverable = false
@@ -93,7 +89,6 @@ struct StopSessionIntent: LiveActivityIntent {
     func perform() async throws -> some IntentResult {
         logRun("Stop", alarmID)
         try AlarmManager.shared.stop(id: parseAlarmID(from: alarmID))
-        // Phase 5 records the session's end here for the recap.
         return .result()
     }
 }

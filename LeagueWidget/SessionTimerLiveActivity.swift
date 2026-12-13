@@ -57,9 +57,9 @@ struct SessionLockScreenView: View {
                 Label { Text(title) } icon: { Image(systemName: "gamecontroller.fill") }
                     .font(.headline)
                     .foregroundStyle(tint)
-                Spacer()
                 SessionTimeText(mode: context.state.mode)
                     .font(.title.monospacedDigit().bold())
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
             SessionProgress(mode: context.state.mode, tint: tint)
             if let metadata = context.attributes.metadata {
@@ -71,7 +71,6 @@ struct SessionLockScreenView: View {
         }
     }
 
-    /// The titles you set in Step 3, so the app and the activity can't disagree.
     private var title: LocalizedStringResource {
         let presentation = context.attributes.presentation
         switch context.state.mode {
@@ -91,8 +90,8 @@ struct SessionTimeText: View {
     var body: some View {
         switch mode {
         case .countdown(let countdown):
-            // The system counts this down without running your code every second.
             Text(timerInterval: countdown.startDate...countdown.fireDate, countsDown: true)
+                .multilineTextAlignment(.trailing)
         case .paused(let paused):
             let remaining = paused.totalCountdownDuration - paused.previouslyElapsedDuration
             Text(Duration.seconds(remaining),
@@ -112,8 +111,7 @@ struct SessionProgress: View {
     var body: some View {
         switch mode {
         case .countdown(let countdown):
-            // startDate is when the *current* run began (after the last resume).
-            // Going back by the time already played makes the bar cover the whole session.
+            // startDate resets on resume, so add back the time already played.
             let sessionStart = countdown.startDate.addingTimeInterval(-countdown.previouslyElapsedDuration)
             ProgressView(timerInterval: sessionStart...countdown.fireDate, countsDown: true) {
                 EmptyView()
@@ -133,6 +131,11 @@ struct SessionProgress: View {
 
 struct SessionControls: View {
     let context: ActivityViewContext<AlarmAttributes<SessionTimerMetadata>>
+
+    private var isAlerting: Bool {
+        if case .alert = context.state.mode { return true }
+        return false
+    }
 
     var body: some View {
         let presentation = context.attributes.presentation
@@ -156,9 +159,7 @@ struct SessionControls: View {
                 EmptyView()
             }
 
-            if case .alert = context.state.mode {
-                // The system shows Stop on the alert itself.
-            } else {
+            if !isAlerting {
                 Button(intent: EndSessionIntent(alarmID: alarmID)) {
                     Label("End", systemImage: "xmark")
                 }

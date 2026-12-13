@@ -89,10 +89,7 @@ final class DataDragonService {
 
 // MARK: - Cache
 
-/// Loads a Data Dragon file once per version and locale, and shares it with
-/// every caller. Many match cards ask at the same moment, so the cache is an
-/// actor (no two writes at once) and callers that arrive during a download
-/// wait for that download instead of starting their own.
+/// Loads each file once per version and locale; concurrent callers share one download.
 actor DataDragonCache<Value: Sendable> {
     private let load: @Sendable (_ version: String, _ locale: String) async throws -> Value
 
@@ -127,7 +124,6 @@ actor DataDragonCache<Value: Sendable> {
 }
 
 enum DataDragonLocale {
-    /// The Data Dragon locale that matches the app's language.
     static var current: String {
         Locale.current.language.languageCode?.identifier == "zh" ? "zh_CN" : "en_US"
     }

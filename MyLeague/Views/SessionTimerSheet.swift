@@ -12,6 +12,7 @@ struct SessionTimerSheet: View {
     @Environment(SessionTimer.self) private var sessionTimer
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @State private var isWaitingForSession = false
 
     private struct Preset: Identifiable {
         let id = UUID()
@@ -48,9 +49,12 @@ struct SessionTimerSheet: View {
                 Section("How long do you want to play?") {
                     ForEach(presets) { preset in
                         Button(preset.title) {
+                            isWaitingForSession = true
                             Task {
-                                await sessionTimer.start(duration: preset.duration)
-                                if sessionTimer.isRunning { dismiss() }
+                                // onChange closes the sheet once alarmUpdates reports the session.
+                                if await !sessionTimer.start(duration: preset.duration) {
+                                    isWaitingForSession = false
+                                }
                             }
                         }
                     }
@@ -94,6 +98,12 @@ struct SessionTimerSheet: View {
             }
         }
         .presentationDetents([.medium])
+        .onChange(of: sessionTimer.isRunning) { _, isRunning in
+            if isRunning, isWaitingForSession {
+                isWaitingForSession = false
+                dismiss()
+            }
+        }
     }
 }
 
