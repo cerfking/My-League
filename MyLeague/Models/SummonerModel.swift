@@ -25,58 +25,26 @@ struct Summoner: Codable {
     let key: String
     let summonerLevel: Int
 }
-class SummonerModel {
+final class SummonerModel {
     private let versionManager: VersionManager
-    private let dataDragonService: DataDragonService
-
-    private var cachedSummonerData: SummonerData?
-    private var cachedVersion: String?
-    private var cachedLocale: String?
-    private var cachedSummonerByKey: [String: Summoner] = [:]
-
-    private var currentLocale: String {
-        let languageCode = Locale.current.language.languageCode?.identifier
-        return languageCode == "zh" ? "zh_CN" : "en_US"
-    }
+    /// Summoner spells by their numeric key ("4" is Flash).
+    private let cache: DataDragonCache<[String: Summoner]>
 
     init(versionManager: VersionManager, dataDragonService: DataDragonService = .shared) {
         self.versionManager = versionManager
-        self.dataDragonService = dataDragonService
-    }
-
-    private func loadIfNeeded() async throws {
-        let locale = currentLocale
-        let version = await MainActor.run {
-            versionManager.version
+        self.cache = DataDragonCache { version, locale in
+            let data = try await dataDragonService.getSummonerSpells(version: version, locale: locale)
+            return Dictionary(uniqueKeysWithValues: data.data.values.map { ($0.key, $0) })
         }
-
-        if cachedSummonerData != nil,
-           cachedVersion == version,
-           cachedLocale == locale {
-            return
-        }
-
-        let summonerData = try await dataDragonService.getSummonerSpells(
-            version: version,
-            locale: locale
-        )
-
-        cachedSummonerData = summonerData
-        cachedVersion = version
-        cachedLocale = locale
-        cachedSummonerByKey = Dictionary(
-            uniqueKeysWithValues: summonerData.data.values.map { ($0.key, $0) }
-        )
     }
 
     func getSummonerFromKey(key: String) async -> Summoner? {
         do {
-            try await loadIfNeeded()
-            return cachedSummonerByKey[key]
+            let version = await versionManager.version
+            return try await cache.value(version: version, locale: DataDragonLocale.current)[key]
         } catch {
             Logger.data.error("Couldn't load summoner spells: \(String(describing: error))")
+            return nil
         }
-
-        return nil
     }
 }

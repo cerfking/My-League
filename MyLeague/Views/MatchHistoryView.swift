@@ -11,6 +11,7 @@ struct MatchHistoryView: View {
     var viewModel: MatchHistoryViewViewModel
     @Binding var isMainViewPresented: Bool
     @State var isLoading: Bool = false
+    @State private var isShowingSessionTimer = false
     init(viewModel: MatchHistoryViewViewModel, isMainViewPresented: Binding<Bool>) {
         self.viewModel = viewModel
         _isMainViewPresented = isMainViewPresented
@@ -184,6 +185,18 @@ struct MatchHistoryView: View {
                     })
               
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        isShowingSessionTimer = true
+                    } label: {
+                        Image(systemName: "timer")
+                            .foregroundColor(Color(.label))
+                    }
+                    .accessibilityLabel("Play session")
+                }
+            }
+            .sheet(isPresented: $isShowingSessionTimer) {
+                SessionTimerSheet()
             }
             
         }

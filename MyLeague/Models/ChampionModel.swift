@@ -86,61 +86,25 @@ struct ChampionStats: Codable {
     
 }
 
-class ChampionModel {
-    
+final class ChampionModel {
     private let versionManager: VersionManager
-    private var championData: ChampionData?
-    private let dataDragonService: DataDragonService
-    
-    private var cachedVersion: String?
-    private var cachedLocale: String?
-
+    private let cache: DataDragonCache<ChampionData>
 
     init(versionManager: VersionManager, dataDragonService: DataDragonService = .shared) {
         self.versionManager = versionManager
-        self.dataDragonService = dataDragonService
-    }
-
-  
-    private func loadIfNeeded() async throws {
-        
-        let languageCode = Locale.current.language.languageCode?.identifier
-        let locale = languageCode == "zh" ? "zh_CN" : "en_US"
-
-       
-        let version = await MainActor.run {
-            versionManager.version
+        self.cache = DataDragonCache { version, locale in
+            try await dataDragonService.getChampionFull(version: version, locale: locale)
         }
-        
-        if championData != nil,
-              cachedVersion == version,
-              cachedLocale == locale {
-               return
-           }
-
-        
-        championData = try await dataDragonService.getChampionFull(
-            version: version,
-            locale: locale
-        )
-        
-        cachedVersion = version
-        cachedLocale = locale
-         
-     }
-    func getChampionFromId(id: String) async -> Champion? {
-        
-        do {
-                   try await loadIfNeeded()
-
-                   return championData?.data.values.first {
-                       $0.key == id
-                   }
-               } catch {
-                   Logger.data.error("Couldn't load champions: \(String(describing: error))")
-                   return nil
-               }
     }
-   
-}
 
+    func getChampionFromId(id: String) async -> Champion? {
+        do {
+            let version = await versionManager.version
+            let championData = try await cache.value(version: version, locale: DataDragonLocale.current)
+            return championData.data.values.first { $0.key == id }
+        } catch {
+            Logger.data.error("Couldn't load champions: \(String(describing: error))")
+            return nil
+        }
+    }
+}

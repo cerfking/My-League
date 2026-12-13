@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>MyLeague uses alarms to tell you when your play session is over, even in silent mode.</string>
 	<key>RIOT_API_KEY</key>
 	<string>$(RIOT_API_KEY)</string>
 </dict>
