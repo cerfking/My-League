@@ -31,14 +31,28 @@ final class SessionTimer {
 
         let metadata = SessionTimerMetadata(startedAt: .now, plannedDuration: duration)
         // iOS 26.1+ initializer: no stopButton, the system supplies Stop.
-        let alert = AlarmPresentation.Alert(title: "Session over")
+        let alert = AlarmPresentation.Alert(
+            title: "Session over",
+            secondaryButton: AlarmButton(text: "+15 min", textColor: .white, systemImageName: "plus"),
+            secondaryButtonBehavior: .countdown
+        )
+        let countdown = AlarmPresentation.Countdown(
+            title: "Playing",
+            pauseButton: AlarmButton(text: "Pause", textColor: .orange, systemImageName: "pause.fill")
+        )
+        let paused = AlarmPresentation.Paused(
+            title: "Paused",
+            resumeButton: AlarmButton(text: "Resume", textColor: .orange, systemImageName: "play.fill")
+        )
         let attributes = AlarmAttributes(
-            presentation: AlarmPresentation(alert: alert),
+            presentation: AlarmPresentation(alert: alert, countdown: countdown, paused: paused),
             metadata: metadata,
             tintColor: .orange
         )
-        let configuration = AlarmManager.AlarmConfiguration<SessionTimerMetadata>
-            .timer(duration: duration, attributes: attributes)
+        let configuration = AlarmManager.AlarmConfiguration<SessionTimerMetadata>(
+            countdownDuration: Alarm.CountdownDuration(preAlert: duration, postAlert: 15 * 60),
+            attributes: attributes
+        )
 
         let id = UUID()
         do {
@@ -59,6 +73,16 @@ final class SessionTimer {
             Logger.alarms.error("Couldn't cancel session \(id): \(error)")
         }
         currentAlarmID = nil
+    }
+    
+    func pause() {
+        guard let id = currentAlarmID else { return }
+        do { try manager.pause(id: id) } catch { Logger.alarms.error("Couldn't pause \(id): \(error)") }
+    }
+
+    func resume() {
+        guard let id = currentAlarmID else { return }
+        do { try manager.resume(id: id) } catch { Logger.alarms.error("Couldn't resume \(id): \(error)") }
     }
 
     /// Asks only when the user actually tries to start a session.

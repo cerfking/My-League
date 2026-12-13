@@ -64,6 +64,8 @@
 		44CD56372BF1FF2100DBE3A4 /* PlaceholderContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CD56362BF1FF2100DBE3A4 /* PlaceholderContent.swift */; };
 		44CED0E930CE40080081EF58 /* SessionTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CED0E830CE40010081EF58 /* SessionTimer.swift */; };
 		44CED0EB30CE53290081EF58 /* SessionTimerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CED0EA30CE53290081EF58 /* SessionTimerSheet.swift */; };
+		44CED18D30CE694A0081EF58 /* LeagueCore in Frameworks */ = {isa = PBXBuildFile; productRef = 44CED18C30CE694A0081EF58 /* LeagueCore */; };
+		44CED18F30CE6E590081EF58 /* SessionTimerLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CED18E30CE6E590081EF58 /* SessionTimerLiveActivity.swift */; };
 		44DF79652BF7333800B308F0 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 44DF79642BF7333800B308F0 /* Localizable.strings */; };
 		44F34C462BEF30B600C25C7D /* DateConvertor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44F34C452BEF30B600C25C7D /* DateConvertor.swift */; };
 		44F3BB3930C674B100663FA5 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 446531C82BFA0099000A9E09 /* WidgetKit.framework */; };
@@ -202,6 +204,7 @@
 		44CD56362BF1FF2100DBE3A4 /* PlaceholderContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderContent.swift; sourceTree = "<group>"; };
 		44CED0E830CE40010081EF58 /* SessionTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTimer.swift; sourceTree = "<group>"; };
 		44CED0EA30CE53290081EF58 /* SessionTimerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTimerSheet.swift; sourceTree = "<group>"; };
+		44CED18E30CE6E590081EF58 /* SessionTimerLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTimerLiveActivity.swift; sourceTree = "<group>"; };
 		44DC5BDF2B889026004FA90A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		44DF79632BF7333800B308F0 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		44DF79662BF735AF00B308F0 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -256,6 +259,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				44CED18D30CE694A0081EF58 /* LeagueCore in Frameworks */,
 				446531CB2BFA0099000A9E09 /* SwiftUI.framework in Frameworks */,
 				446531C92BFA0099000A9E09 /* WidgetKit.framework in Frameworks */,
 			);
@@ -410,6 +414,7 @@
 			children = (
 				446531CD2BFA0099000A9E09 /* LeagueWidgetBundle.swift */,
 				446531CF2BFA0099000A9E09 /* LeagueWidget.swift */,
+				44CED18E30CE6E590081EF58 /* SessionTimerLiveActivity.swift */,
 				446531D32BFA009A000A9E09 /* Assets.xcassets */,
 				446531D52BFA009A000A9E09 /* Info.plist */,
 			);
@@ -516,6 +521,9 @@
 			dependencies = (
 			);
 			name = LeagueWidgetExtension;
+			packageProductDependencies = (
+				44CED18C30CE694A0081EF58 /* LeagueCore */,
+			);
 			productName = LeagueWidgetExtension;
 			productReference = 446531C72BFA0099000A9E09 /* LeagueWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -717,6 +725,7 @@
 			files = (
 				446531D02BFA0099000A9E09 /* LeagueWidget.swift in Sources */,
 				446531CE2BFA0099000A9E09 /* LeagueWidgetBundle.swift in Sources */,
+				44CED18F30CE6E590081EF58 /* SessionTimerLiveActivity.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1238,6 +1247,10 @@
 			productName = LeagueCore;
 		};
 		447962B630C6532900CBF787 /* LeagueCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LeagueCore;
+		};
+		44CED18C30CE694A0081EF58 /* LeagueCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = LeagueCore;
 		};
