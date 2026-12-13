@@ -29,6 +29,7 @@ struct SessionTimerLiveActivity: Widget {
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     SessionProgress(mode: context.state.mode, tint: tint)
+                    SessionControls(context: context)
                 }
             } compactLeading: {
                 Image(systemName: "gamecontroller.fill").foregroundStyle(tint)
@@ -66,6 +67,7 @@ struct SessionLockScreenView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            SessionControls(context: context)
         }
     }
 
@@ -126,6 +128,58 @@ struct SessionProgress: View {
         default:
             EmptyView()
         }
+    }
+}
+
+struct SessionControls: View {
+    let context: ActivityViewContext<AlarmAttributes<SessionTimerMetadata>>
+
+    var body: some View {
+        let presentation = context.attributes.presentation
+        let alarmID = context.state.alarmID
+
+        HStack(spacing: 12) {
+            switch context.state.mode {
+            case .countdown:
+                if let pause = presentation.countdown?.pauseButton {
+                    Button(intent: PauseSessionIntent(alarmID: alarmID)) {
+                        AlarmButtonLabel(button: pause)
+                    }
+                }
+            case .paused:
+                if let resume = presentation.paused?.resumeButton {
+                    Button(intent: ResumeSessionIntent(alarmID: alarmID)) {
+                        AlarmButtonLabel(button: resume)
+                    }
+                }
+            default:
+                EmptyView()
+            }
+
+            if case .alert = context.state.mode {
+                // The system shows Stop on the alert itself.
+            } else {
+                Button(intent: EndSessionIntent(alarmID: alarmID)) {
+                    Label("End", systemImage: "xmark")
+                }
+                .tint(.gray)
+            }
+        }
+        .buttonStyle(.bordered)
+        .tint(context.attributes.tintColor)
+    }
+}
+
+struct AlarmButtonLabel: View {
+    let button: AlarmButton
+
+    var body: some View {
+        Label {
+            Text(button.text)
+        } icon: {
+            Image(systemName: button.systemImageName)
+        }
+        .foregroundStyle(button.textColor)
     }
 }
 

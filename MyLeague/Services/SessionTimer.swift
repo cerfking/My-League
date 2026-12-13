@@ -49,12 +49,16 @@ final class SessionTimer {
             metadata: metadata,
             tintColor: .orange
         )
+        
+        let id = UUID()
+        
         let configuration = AlarmManager.AlarmConfiguration<SessionTimerMetadata>(
             countdownDuration: Alarm.CountdownDuration(preAlert: duration, postAlert: 15 * 60),
-            attributes: attributes
+            attributes: attributes,
+            stopIntent: StopSessionIntent(alarmID: id)
         )
 
-        let id = UUID()
+       
         do {
             let alarm = try await manager.schedule(id: id, configuration: configuration)
             currentAlarmID = alarm.id
