@@ -12,6 +12,6 @@ import SwiftUI
 struct LeagueWidgetBundle: WidgetBundle {
     var body: some Widget {
         LeagueWidget()
-           
+        SessionTimerLiveActivity()
     }
 }
