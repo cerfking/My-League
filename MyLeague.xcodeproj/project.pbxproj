@@ -66,6 +66,8 @@
 		44CED0EB30CE53290081EF58 /* SessionTimerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CED0EA30CE53290081EF58 /* SessionTimerSheet.swift */; };
 		44CED18D30CE694A0081EF58 /* LeagueCore in Frameworks */ = {isa = PBXBuildFile; productRef = 44CED18C30CE694A0081EF58 /* LeagueCore */; };
 		44CED18F30CE6E590081EF58 /* SessionTimerLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CED18E30CE6E590081EF58 /* SessionTimerLiveActivity.swift */; };
+		44CED23130CE76270081EF58 /* SessionIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CED23030CE76270081EF58 /* SessionIntents.swift */; };
+		44CED23230CE76270081EF58 /* SessionIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CED23030CE76270081EF58 /* SessionIntents.swift */; };
 		44DF79652BF7333800B308F0 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 44DF79642BF7333800B308F0 /* Localizable.strings */; };
 		44F34C462BEF30B600C25C7D /* DateConvertor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44F34C452BEF30B600C25C7D /* DateConvertor.swift */; };
 		44F3BB3930C674B100663FA5 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 446531C82BFA0099000A9E09 /* WidgetKit.framework */; };
@@ -205,6 +207,7 @@
 		44CED0E830CE40010081EF58 /* SessionTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTimer.swift; sourceTree = "<group>"; };
 		44CED0EA30CE53290081EF58 /* SessionTimerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTimerSheet.swift; sourceTree = "<group>"; };
 		44CED18E30CE6E590081EF58 /* SessionTimerLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTimerLiveActivity.swift; sourceTree = "<group>"; };
+		44CED23030CE76270081EF58 /* SessionIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionIntents.swift; sourceTree = "<group>"; };
 		44DC5BDF2B889026004FA90A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		44DF79632BF7333800B308F0 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		44DF79662BF735AF00B308F0 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -292,6 +295,7 @@
 				44CED0E830CE40010081EF58 /* SessionTimer.swift */,
 				442945D62FA32F3100F36035 /* DataDragonService.swift */,
 				BD8448A075E0A4E532948362 /* Riot.swift */,
+				44CED23030CE76270081EF58 /* SessionIntents.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -713,6 +717,7 @@
 				44CD56322BF1BF8500DBE3A4 /* MatchDetailsCellViewViewModel.swift in Sources */,
 				446531C02BF9D72A000A9E09 /* ChampionMasteryView.swift in Sources */,
 				4409AB6F2B67469E00DAC245 /* SpellView.swift in Sources */,
+				44CED23130CE76270081EF58 /* SessionIntents.swift in Sources */,
 				443943D62C00797A00386193 /* ChampionMasteryCellViewViewModel.swift in Sources */,
 				4409AB6B2B6736EF00DAC245 /* ChampionSquareView.swift in Sources */,
 				4435EF4E2B48F704000BDC8E /* LoginViewViewModel.swift in Sources */,
@@ -726,6 +731,7 @@
 				446531D02BFA0099000A9E09 /* LeagueWidget.swift in Sources */,
 				446531CE2BFA0099000A9E09 /* LeagueWidgetBundle.swift in Sources */,
 				44CED18F30CE6E590081EF58 /* SessionTimerLiveActivity.swift in Sources */,
+				44CED23230CE76270081EF58 /* SessionIntents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
