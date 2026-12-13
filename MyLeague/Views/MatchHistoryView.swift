@@ -8,6 +8,7 @@
 import SwiftUI
 struct MatchHistoryView: View {
     @EnvironmentObject var versionManager: VersionManager
+    @Environment(SessionTimer.self) private var sessionTimer
     var viewModel: MatchHistoryViewViewModel
     @Binding var isMainViewPresented: Bool
     @State var isLoading: Bool = false
@@ -189,8 +190,8 @@ struct MatchHistoryView: View {
                     Button {
                         isShowingSessionTimer = true
                     } label: {
-                        Image(systemName: "timer")
-                            .foregroundColor(Color(.label))
+                        Image(systemName: sessionTimer.isRunning ? "timer.circle.fill" : "timer")
+                            .foregroundColor(sessionTimer.isRunning ? .orange : Color(.label))
                     }
                     .accessibilityLabel("Play session")
                 }

@@ -23,8 +23,9 @@ struct MyLeagueApp: App {
             LoginView(viewModel: LoginViewViewModel(gameName:  AppGroupStorage.shared.gameName, tagLine:  AppGroupStorage.shared.tagLine))
                 .task {
                     try? await versionManager.fetchVersionIfNeeded()
-                    
                 }
+                .task { await sessionTimer.watchAlarms() }
+                .task { await sessionTimer.watchAuthorization() }
 
                 .environmentObject(versionManager)
                 .environment(sessionTimer)

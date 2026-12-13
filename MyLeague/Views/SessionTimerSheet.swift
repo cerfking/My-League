@@ -5,6 +5,7 @@
 //  Created by Sebastian on 12/12/26.
 //
 
+import AlarmKit
 import SwiftUI
 
 struct SessionTimerSheet: View {
@@ -56,11 +57,31 @@ struct SessionTimerSheet: View {
                 }
                 .disabled(sessionTimer.isRunning || sessionTimer.isStarting)
 
-                if sessionTimer.isRunning {
-                    Section {
-                        Button("Cancel session", role: .destructive) {
-                            sessionTimer.cancel()
+                if let state = sessionTimer.state {
+                    Section("Current session") {
+                        LabeledContent("Status") { Text(state.title) }
+
+                        switch state {
+                        case .countdown:
+                            Button("Pause") { sessionTimer.pause() }
+                        case .paused:
+                            Button("Resume") { sessionTimer.resume() }
+                        case .alerting:
+                            Button("Stop") { sessionTimer.stop() }
+                        default:
+                            EmptyView()
                         }
+
+                        if state != .alerting {
+                            Button("End session", role: .destructive) { sessionTimer.cancel() }
+                        }
+                    }
+                }
+
+                if let lastError = sessionTimer.lastError {
+                    Section {
+                        Label(lastError, systemImage: "exclamationmark.triangle")
+                            .foregroundStyle(.red)
                     }
                 }
             }
@@ -73,5 +94,17 @@ struct SessionTimerSheet: View {
             }
         }
         .presentationDetents([.medium])
+    }
+}
+
+private extension Alarm.State {
+    var title: LocalizedStringKey {
+        switch self {
+        case .scheduled: "Scheduled"
+        case .countdown: "Playing"
+        case .paused: "Paused"
+        case .alerting: "Time's up"
+        @unknown default: "Unknown"
+        }
     }
 }
